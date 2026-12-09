@@ -1,3 +1,88 @@
+# Agent Architecte Logiciel Intelligent
+
+## 1. Présentation du projet
+
+Application académique d'analyse de cahiers des charges et d'aide à la décision architecturale, fonctionnant **100 % en local**.
+
+## 2. Architecture technique
+
+- **Frontend** : Streamlit (`app.py`, `frontend/`) — interface web en français en 6 sections, communiquant avec le backend uniquement via HTTP.
+- **Backend** : FastAPI (`backend/main.py`, `backend/routes/`, `backend/services/`) — API REST locale documentée sur `/docs`.
+- **Machine Learning** : TF-IDF + Logistic Regression (`models/fr_nfr_classifier.pkl`) entraîné sur `dataset/FR_NFR_Dataset.xlsx`.
+- **LLM local** : Ollama (`llama3.2`) pour la comparaison d'architectures et la génération des diagrammes.
+- **Diagrammes** : Mermaid (architecture globale, composants, déploiement) avec export `.mmd`, `.svg` et `.png`.
+- **Rapports** : Export PDF structuré en 9 sections via `fpdf2`.
+
+## 3. Structure du projet
+
+```text
+Agent_Architecte/
+├── app.py
+├── requirements.txt
+├── pytest.ini
+├── .env
+├── backend/
+│   ├── config.py
+│   ├── main.py
+│   ├── routes/
+│   │   ├── requirements.py
+│   │   ├── architecture.py
+│   │   └── report.py
+│   └── services/
+│       ├── document_service.py
+│       ├── ml_service.py
+│       ├── llm_service.py
+│       ├── diagram_service.py
+│       └── report_service.py
+├── frontend/
+│   ├── api_client.py
+│   └── mermaid_component.py
+├── models/
+│   └── fr_nfr_classifier.pkl
+└── tests/
+    └── test_api.py
+```
+
+## 4. Lancement sous Windows
+
+### Prérequis
+
+1. Activer l'environnement virtuel Python :
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+2. Vérifier qu'Ollama est démarré et que `llama3.2` est disponible :
+
+```powershell
+ollama list
+```
+
+### Terminal 1 : Backend FastAPI
+
+```powershell
+.\venv\Scripts\uvicorn.exe backend.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+Documentation Swagger : `http://127.0.0.1:8000/docs`
+
+### Terminal 2 : Frontend Streamlit
+
+```powershell
+.\venv\Scripts\streamlit.exe run app.py
+```
+
+Interface accessible sur : `http://localhost:8501`
+
+## 5. Tests automatisés
+
+```powershell
+.\venv\Scripts\pytest.exe -v tests/test_api.py
+```
+
+---
+
 # CAHIER DES CHARGES
 
 ## Agent architecte logiciel intelligent

@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+streamlit
+requests
+python-dotenv
+python-multipart
+joblib
+scikit-learn
+pandas
+openpyxl
+pypdf
+python-docx
+fpdf2
+ollama
+pytest

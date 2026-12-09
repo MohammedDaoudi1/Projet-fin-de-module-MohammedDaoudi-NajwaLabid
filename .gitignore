@@ -1,0 +1,21 @@
+# Environnements virtuels
+venv/
+.venv/
+
+# Variables d'environnement et secrets
+.env
+**/.env
+
+# Python
+__pycache__/
+*.pyc
+
+# IDE
+.vscode/
+
+# Fichiers temporaires
+*.log.env
+**/.env
+venv/
+__pycache__/
+*.pyc
