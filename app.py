@@ -18,6 +18,7 @@ PAGES = [
     "🏛️ Comparaison des architectures",
     "📐 Diagrammes",
     "📑 Rapport",
+    "🧠 Modèle IA (From Scratch)",
 ]
 
 CRITERIA_LABELS = {
@@ -94,7 +95,11 @@ with st.sidebar:
     st.divider()
     is_healthy, health_info = api_client.check_health()
     if is_healthy:
-        st.success(f"Backend FastAPI en ligne\n\nModèle LLM : `{health_info.get('ollama_model', 'llama3.2')}`")
+        status_txt = "Entraîné" if health_info.get("custom_ai_ready") else "Non entraîné"
+        st.success(
+            f"Backend FastAPI en ligne\n\n"
+            f"Modèle IA : `{health_info.get('custom_ai_model', 'ArchTransformerNet-v1')}` ({status_txt})"
+        )
     else:
         st.error("Backend FastAPI hors ligne")
         st.caption("Lancez `uvicorn backend.main:app --reload`")
@@ -116,8 +121,8 @@ if page == PAGES[0]:
         Bienvenue dans votre assistant intelligent d'analyse de cahiers des charges et de conception architecturale.
         Cette application repose sur une architecture modulaire **100 % locale** :
         - **Classification automatique des exigences** (FR / NFR) par Machine Learning (`TF-IDF + Logistic Regression`).
-        - **Comparaison objective des architectures** (Monolithique, Microservices, Serverless) via **Ollama (`llama3.2`)**.
-        - **Génération automatique de diagrammes Mermaid** (Architecture globale, Composants, Déploiement).
+        - **Comparaison objective des architectures** (Monolithique, Microservices, Serverless) via notre réseau neuronal **PyTorch entraîné from scratch (`ArchTransformerNet-v1`)**.
+        - **Génération automatique de diagrammes Mermaid** (Architecture globale, Composants, Déploiement) à partir des sorties structurées du modèle.
         - **Export d'un rapport professionnel complet en PDF**.
         """
     )
@@ -128,8 +133,8 @@ if page == PAGES[0]:
         st.markdown("### 1. Analyse ML")
         st.write("Importez un cahier des charges (PDF, DOCX, TXT), extrayez les exigences et corrigez la classification si besoin.")
     with col2:
-        st.markdown("### 2. Décision LLM")
-        st.write("Comparez Monolithique, Microservices et Serverless sur 7 critères avec justification et gestion des risques.")
+        st.markdown("### 2. Décision Deep Learning")
+        st.write("Notre Transformer PyTorch from scratch compare Monolithique, Microservices et Serverless sur 7 critères.")
     with col3:
         st.markdown("### 3. Livrables")
         st.write("Visualisez et exportez 3 diagrammes Mermaid (SVG/PNG) ainsi qu'un rapport d'architecture complet en PDF.")
@@ -313,8 +318,8 @@ elif page == PAGES[3]:
 
     st.info(f"Analyse basée sur **{len(fr_list)}** exigences fonctionnelles (FR) et **{len(nfr_list)}** exigences non fonctionnelles (NFR).")
 
-    if st.button("🤖 Lancer la comparaison via Ollama (Llama 3.2)", type="primary"):
-        with st.spinner("Le LLM local analyse les exigences et compare les 3 architectures..."):
+    if st.button("🧠 Lancer la comparaison (Modèle IA PyTorch)", type="primary"):
+        with st.spinner("Inférence du réseau neuronal ArchTransformerNet en cours..."):
             try:
                 res = api_client.compare_architectures(fr_list, nfr_list)
                 st.session_state["architecture_analysis"] = res["architecture_analysis"]
@@ -424,36 +429,34 @@ elif page == PAGES[4]:
 
     diagrams = st.session_state["diagrams"]
     if diagrams:
-        tab1, tab2, tab3 = st.tabs([
-            "🌐 Architecture globale",
-            "🧩 Diagramme de composants",
-            "☁️ Diagramme de déploiement",
-        ])
-
-        items = [
-            (tab1, "global_architecture", "Diagramme d'architecture globale", "architecture_globale.mmd"),
-            (tab2, "component_diagram", "Diagramme de composants", "diagramme_composants.mmd"),
-            (tab3, "deployment_diagram", "Diagramme de déploiement", "diagramme_deploiement.mmd"),
-        ]
-        for tab, key, title, mmd_filename in items:
-            with tab:
-                code = diagrams.get(key, "")
-                if code:
-                    render_mermaid(code, key, title)
-                    col_dl, col_code = st.columns([1, 3])
-                    with col_dl:
-                        st.download_button(
-                            "📥 Télécharger (.mmd)",
-                            data=code.encode("utf-8"),
-                            file_name=mmd_filename,
-                            mime="text/plain",
-                            key=f"dl_{key}",
-                        )
-                    with col_code:
-                        with st.expander("Voir le code Mermaid"):
-                            st.code(code, language="mermaid")
-                else:
-                    st.warning("Diagramme non disponible.")
+        diagram_options = {
+            "🌐 Architecture globale": ("global_architecture", "Diagramme d'architecture globale", "architecture_globale.mmd"),
+            "🧩 Diagramme de composants": ("component_diagram", "Diagramme de composants", "diagramme_composants.mmd"),
+            "☁️ Diagramme de déploiement": ("deployment_diagram", "Diagramme de déploiement", "diagramme_deploiement.mmd"),
+        }
+        selected_diag = st.radio(
+            "Choisir le diagramme à afficher",
+            list(diagram_options.keys()),
+            horizontal=True,
+        )
+        key, title, mmd_filename = diagram_options[selected_diag]
+        code = diagrams.get(key, "")
+        if code:
+            render_mermaid(code, key, title)
+            col_dl, col_code = st.columns([1, 3])
+            with col_dl:
+                st.download_button(
+                    "📥 Télécharger (.mmd)",
+                    data=code.encode("utf-8"),
+                    file_name=mmd_filename,
+                    mime="text/plain",
+                    key=f"dl_{key}",
+                )
+            with col_code:
+                with st.expander("Voir le code Mermaid"):
+                    st.code(code, language="mermaid")
+        else:
+            st.warning("Diagramme non disponible.")
 
         st.divider()
         if st.button("➡️ Prévisualiser et exporter le rapport PDF", type="primary"):
@@ -518,7 +521,7 @@ elif page == PAGES[5]:
         st.markdown("### 1. Présentation du projet")
         st.write(
             "Rapport généré par l'Agent Architecte Logiciel combinant un classificateur ML (TF-IDF + Logistic Regression) "
-            "et un LLM local (Llama 3.2 via Ollama)."
+            "et notre modèle neuronal PyTorch entraîné from scratch (ArchTransformerNet-v1)."
         )
 
         st.markdown("### 2. Résumé du cahier des charges")
@@ -569,3 +572,97 @@ elif page == PAGES[5]:
             f"L'analyse des {stats['total']} exigences conduit à recommander une architecture **{rec_name}**, "
             "sous réserve de validation des hypothèses et informations manquantes identifiées."
         )
+
+
+# ---------------------------------------------------------------------------
+# 7. MODÈLE IA (FROM SCRATCH)
+# ---------------------------------------------------------------------------
+elif page == PAGES[6]:
+    st.title("🧠 Notre Modèle IA Développé From Scratch")
+    st.caption("Modèle neuronal PyTorch initialisé aléatoirement et entraîné sur notre corpus d'architecture logicielle.")
+
+    try:
+        info = api_client.get_model_info()
+    except Exception as exc:
+        _handle_api_error(exc)
+        st.stop()
+
+    c1, c2, c3, c4 = st.columns(4)
+    c1.metric("Modèle", info.get("model_name", "ArchTransformerNet-v1"))
+    c2.metric("État", "Entraîné ✅" if info.get("is_trained") else "Non entraîné ❌")
+    c3.metric("Paramètres", f"{info.get('total_parameters', 0):,}")
+    c4.metric("Vocabulaire", f"{info.get('vocab_size', 0)} tokens")
+
+    st.markdown(f"**Architecture :** `{info.get('architecture_type', '')}` | **Device :** `{info.get('device', 'cpu')}`")
+
+    hp = info.get("hyperparameters", {})
+    if hp:
+        with st.expander("⚙️ Hyperparamètres du réseau neuronal"):
+            st.json(hp)
+
+    ds = info.get("dataset", {})
+    if ds:
+        st.divider()
+        st.subheader("📚 Informations sur le Dataset")
+        d1, d2, d3, d4 = st.columns(4)
+        splits = ds.get("splits", {})
+        d1.metric("Total exemples", ds.get("total_samples", 0))
+        d2.metric("Train", splits.get("train", 0))
+        d3.metric("Validation", splits.get("validation", 0))
+        d4.metric("Test", splits.get("test", 0))
+        st.caption(
+            f"Provenance : {ds.get('curated_base_samples', 0)} exemples de base curés + "
+            f"{ds.get('synthetic_augmented_samples', 0)} variations synthétiques contrôlées."
+        )
+
+    training = info.get("training", {})
+    history = training.get("history", [])
+    if history:
+        st.divider()
+        st.subheader("📈 Courbes d'apprentissage (Entraînement vs Validation)")
+        hist_df = pd.DataFrame(history).set_index("epoch")
+        col_l, col_a = st.columns(2)
+        with col_l:
+            st.markdown("**Loss (Entraînement vs Validation)**")
+            st.line_chart(hist_df[["train_loss", "val_loss"]])
+        with col_a:
+            st.markdown("**Accuracy Architecture (Train vs Validation)**")
+            st.line_chart(hist_df[["train_accuracy", "val_accuracy"]])
+        st.caption(
+            f"Meilleure époque : {training.get('best_epoch')} | "
+            f"Meilleure val_loss : {training.get('best_val_loss')} | "
+            f"Durée : {training.get('training_time_seconds')} s"
+        )
+
+    evaluation = info.get("evaluation", {})
+    if evaluation:
+        st.divider()
+        st.subheader("🎯 Performances expérimentales sur le jeu de test")
+        e1, e2, e3, e4 = st.columns(4)
+        e1.metric("Accuracy Architecture", f"{round(evaluation.get('architecture_accuracy', 0) * 100, 2)} %")
+        e2.metric("MAE Scores (1-5)", evaluation.get("score_mae", "-"))
+        e3.metric("F1 Composants", evaluation.get("component_micro_f1", "-"))
+        e4.metric("F1 Risques", evaluation.get("risk_micro_f1", "-"))
+
+        cm = evaluation.get("confusion_matrix")
+        if cm:
+            st.markdown("**Matrice de confusion (Test Set)**")
+            cm_df = pd.DataFrame(
+                cm,
+                index=["Réel: Monolithique", "Réel: Microservices", "Réel: Serverless"],
+                columns=["Prédit: Monolithique", "Prédit: Microservices", "Prédit: Serverless"],
+            )
+            st.dataframe(cm_df, use_container_width=True)
+
+    st.divider()
+    if st.button("🔄 Réentraîner le modèle from scratch", type="primary"):
+        with st.spinner("Réentraînement de ArchTransformerNet et évaluation sur le jeu de test..."):
+            try:
+                res = api_client.retrain_model()
+                st.success(
+                    f"Modèle réentraîné avec succès ! Accuracy test : "
+                    f"{round(res['evaluation']['architecture_accuracy'] * 100, 2)} %"
+                )
+                st.rerun()
+            except Exception as exc:
+                _handle_api_error(exc)

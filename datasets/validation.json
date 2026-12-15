@@ -1,0 +1,5472 @@
+[
+  {
+    "id": "synth_0144",
+    "source_type": "synthetic_augmented",
+    "domain": "Synth_Serverless_fr",
+    "language": "fr",
+    "fr": [
+      "Le système déclenche des traitements asynchrones dès la réception d'un événement.",
+      "L'utilisateur peut régler ses factures et télécharger ses reçus de paiement.",
+      "L'administrateur peut gérer les comptes utilisateurs, les paramètres et la modération.",
+      "L'application permet la connexion avec gestion des rôles et permissions."
+    ],
+    "nfr": [
+      "Charge très intermittente avec pics soudains et paiement uniquement à l'exécution (pay-per-use).",
+      "Coût d'hébergement minimal hors périodes d'activité avec tolérance aux démarrages à froid.",
+      "Aucune gestion d'infrastructure serveur souhaitée avec mise à l'échelle automatique à zéro.",
+      "Traitement événementiel asynchrone déclenché par webhooks, fichiers importés ou capteurs IoT.",
+      "Toutes les données sensibles et mots de passe doivent être chiffrés (HTTPS/TLS, JWT)."
+    ],
+    "recommended_architecture": "Serverless",
+    "scores": {
+      "Monolithique": {
+        "cout": 4,
+        "performance": 4,
+        "scalabilite": 1,
+        "securite": 5,
+        "maintenabilite": 3,
+        "complexite_developpement": 4,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 5,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 2,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 4,
+        "performance": 3,
+        "scalabilite": 5,
+        "securite": 3,
+        "maintenabilite": 4,
+        "complexite_developpement": 4,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "auth",
+      "payments",
+      "realtime_events",
+      "admin_panel",
+      "api_gateway",
+      "async_queue",
+      "audit_security"
+    ],
+    "risks": [
+      "strict_security",
+      "low_budget",
+      "cold_start_risk"
+    ]
+  },
+  {
+    "id": "excel_0247",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Monolithique",
+    "language": "en",
+    "fr": [
+      "The system shall return a user-friendly message like Sorry, I didn't understand that when it encounters an error parsing the input.",
+      "The system shall record and analyze feedback received from clients.",
+      "Program Administrators/Nursing Staff Members shall have the ability to modify information relating to a Clinical Site including the clinical site name site contact person contact information and address.",
+      "Admin shall be able to Manage providers.",
+      "Movement shall be facilitated by touching the respective buttons (up, down, left, right) for character movement, with interruptions if there is no light at the destination or if the movement path is blocked."
+    ],
+    "nfr": [
+      "Upon the USB being plugged in the system shall be able to be deployed and operational in less than 1 minute",
+      "User shall be able to maintain data by implementing the latest model and regular updates for new titles.",
+      "The Backend System shall ensure input data fidelity and dynamic range integrity across all processing, manipulation, and I/O functions.",
+      "The application must maintain strong transactional consistency and low operational complexity.",
+      "Response time under 500ms without distributed network overhead."
+    ],
+    "recommended_architecture": "Monolithique",
+    "scores": {
+      "Monolithique": {
+        "cout": 5,
+        "performance": 3,
+        "scalabilite": 3,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 4,
+        "disponibilite": 2
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 3,
+        "scalabilite": 5,
+        "securite": 3,
+        "maintenabilite": 3,
+        "complexite_developpement": 2,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 4,
+        "performance": 2,
+        "scalabilite": 5,
+        "securite": 3,
+        "maintenabilite": 3,
+        "complexite_developpement": 3,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "auth",
+      "notifications",
+      "admin_panel",
+      "cache_redis"
+    ],
+    "risks": [
+      "low_budget",
+      "rapid_mvp"
+    ]
+  },
+  {
+    "id": "synth_0255",
+    "source_type": "synthetic_augmented",
+    "domain": "Synth_Serverless_fr",
+    "language": "fr",
+    "fr": [
+      "Les utilisateurs reçoivent des alertes en cas de mise à jour de leur dossier.",
+      "Le système génère des indicateurs de performance et des bilans mensuels.",
+      "Le client peut passer une commande, suivre son statut et consulter son historique.",
+      "Les utilisateurs peuvent rechercher et filtrer les articles du catalogue par catégorie."
+    ],
+    "nfr": [
+      "Charge très intermittente avec pics soudains et paiement uniquement à l'exécution (pay-per-use).",
+      "Aucune gestion d'infrastructure serveur souhaitée avec mise à l'échelle automatique à zéro.",
+      "Toutes les données sensibles et mots de passe doivent être chiffrés (HTTPS/TLS, JWT)."
+    ],
+    "recommended_architecture": "Serverless",
+    "scores": {
+      "Monolithique": {
+        "cout": 3,
+        "performance": 4,
+        "scalabilite": 2,
+        "securite": 4,
+        "maintenabilite": 5,
+        "complexite_developpement": 4,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 5,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 3,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 5,
+        "performance": 2,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 4,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "catalog_search",
+      "orders_transactions",
+      "analytics_reporting",
+      "notifications",
+      "api_gateway",
+      "async_queue",
+      "audit_security"
+    ],
+    "risks": [
+      "strict_security",
+      "low_budget",
+      "cold_start_risk"
+    ]
+  },
+  {
+    "id": "excel_0257",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Microservices",
+    "language": "en",
+    "fr": [
+      "The system shall display the logos of corporate sponsors on a dedicated page and potentially on the homepage (configurable).",
+      "User shall be able to verify the validity of the user account.",
+      "The system shall be able to condense a generic answer from the Generic Answer Construction unit into a single, concise sentence.",
+      "For any systematic action, such as disputes aging process, a case activity will be generated, and the user who initiated the dispute case must be notified upon next logon.",
+      "The system shall allow staff members to develop staff reports for publication and distribution."
+    ],
+    "nfr": [
+      "The system shall be responsive and perform actions promptly.",
+      "System shall execute recipe searches and recommendations swiftly to enhance performance and user experience.",
+      "User shall be able to view the customer homepage after logging in.",
+      "The platform must support 10,000+ concurrent users with 99.99% high availability.",
+      "Multiple independent teams need autonomous deployments and fault isolation per domain."
+    ],
+    "recommended_architecture": "Microservices",
+    "scores": {
+      "Monolithique": {
+        "cout": 4,
+        "performance": 2,
+        "scalabilite": 1,
+        "securite": 4,
+        "maintenabilite": 2,
+        "complexite_developpement": 5,
+        "disponibilite": 2
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 3,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 5,
+        "complexite_developpement": 2,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 3,
+        "performance": 3,
+        "scalabilite": 4,
+        "securite": 3,
+        "maintenabilite": 3,
+        "complexite_developpement": 4,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "auth",
+      "analytics_reporting",
+      "admin_panel",
+      "api_gateway",
+      "cache_redis",
+      "async_queue",
+      "audit_security"
+    ],
+    "risks": [
+      "high_concurrency",
+      "strict_security",
+      "distributed_complexity"
+    ]
+  },
+  {
+    "id": "curated_002",
+    "source_type": "curated_base",
+    "domain": "Portail clinique locale",
+    "language": "fr",
+    "fr": [
+      "L'utilisateur peut créer un compte et s'authentifier par email et mot de passe.",
+      "Le client peut passer une commande, suivre son statut et consulter son historique.",
+      "Le système envoie des notifications automatiques par email et SMS lors des événements clés.",
+      "Les utilisateurs peuvent importer, stocker et prévisualiser des documents PDF et images."
+    ],
+    "nfr": [
+      "Budget limité et équipe réduite de 2 à 4 développeurs avec mise en production rapide (MVP).",
+      "Trafic modéré jusqu'à 300 utilisateurs simultanés avec déploiement simple sur serveur unique.",
+      "L'application doit être facile à maintenir avec un code unifié et des transactions ACID simples."
+    ],
+    "recommended_architecture": "Monolithique",
+    "scores": {
+      "Monolithique": {
+        "cout": 5,
+        "performance": 4,
+        "scalabilite": 2,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 5,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 3,
+        "scalabilite": 5,
+        "securite": 3,
+        "maintenabilite": 3,
+        "complexite_developpement": 2,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 4,
+        "performance": 3,
+        "scalabilite": 4,
+        "securite": 3,
+        "maintenabilite": 3,
+        "complexite_developpement": 3,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "auth",
+      "orders_transactions",
+      "notifications",
+      "media_storage",
+      "cache_redis"
+    ],
+    "risks": [
+      "low_budget",
+      "rapid_mvp",
+      "missing_sla"
+    ]
+  },
+  {
+    "id": "synth_0044",
+    "source_type": "synthetic_augmented",
+    "domain": "Synth_Microservices_fr",
+    "language": "fr",
+    "fr": [
+      "Les utilisateurs peuvent importer, stocker et prévisualiser des documents PDF et images.",
+      "Les utilisateurs reçoivent des alertes en cas de mise à jour de leur dossier.",
+      "L'application traite des flux d'événements IoT ou webhooks en temps réel.",
+      "Le système génère des indicateurs de performance et des bilans mensuels.",
+      "Le client peut passer une commande, suivre son statut et consulter son historique."
+    ],
+    "nfr": [
+      "Isolation stricte des données sensibles, chiffrement fort et tolérance aux pannes par domaine.",
+      "Plusieurs équipes indépendantes doivent déployer chaque module métier séparément sans interruption.",
+      "Le système doit supporter plus de 10 000 utilisateurs simultanés avec haute disponibilité 99.99%.",
+      "Scalabilité horizontale granulaire sur les modules critiques de paiement et recherche.",
+      "Toutes les données sensibles et mots de passe doivent être chiffrés (HTTPS/TLS, JWT)."
+    ],
+    "recommended_architecture": "Microservices",
+    "scores": {
+      "Monolithique": {
+        "cout": 4,
+        "performance": 4,
+        "scalabilite": 1,
+        "securite": 3,
+        "maintenabilite": 2,
+        "complexite_developpement": 4,
+        "disponibilite": 1
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 5,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 5,
+        "complexite_developpement": 3,
+        "disponibilite": 4
+      },
+      "Serverless": {
+        "cout": 3,
+        "performance": 3,
+        "scalabilite": 4,
+        "securite": 3,
+        "maintenabilite": 3,
+        "complexite_developpement": 3,
+        "disponibilite": 3
+      }
+    },
+    "components": [
+      "orders_transactions",
+      "analytics_reporting",
+      "notifications",
+      "realtime_events",
+      "media_storage",
+      "api_gateway",
+      "cache_redis",
+      "async_queue",
+      "audit_security"
+    ],
+    "risks": [
+      "high_concurrency",
+      "strict_security",
+      "distributed_complexity"
+    ]
+  },
+  {
+    "id": "synth_0003",
+    "source_type": "synthetic_augmented",
+    "domain": "Synth_Serverless_fr",
+    "language": "fr",
+    "fr": [
+      "Le système déclenche des traitements asynchrones dès la réception d'un événement.",
+      "L'utilisateur peut régler ses factures et télécharger ses reçus de paiement.",
+      "Le système envoie des notifications automatiques par email et SMS lors des événements clés.",
+      "Le back-office permet de configurer les règles métier et consulter les journaux."
+    ],
+    "nfr": [
+      "Traitement événementiel asynchrone déclenché par webhooks, fichiers importés ou capteurs IoT.",
+      "Aucune gestion d'infrastructure serveur souhaitée avec mise à l'échelle automatique à zéro.",
+      "Toutes les données sensibles et mots de passe doivent être chiffrés (HTTPS/TLS, JWT)."
+    ],
+    "recommended_architecture": "Serverless",
+    "scores": {
+      "Monolithique": {
+        "cout": 3,
+        "performance": 4,
+        "scalabilite": 3,
+        "securite": 3,
+        "maintenabilite": 4,
+        "complexite_developpement": 4,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 4,
+        "scalabilite": 4,
+        "securite": 5,
+        "maintenabilite": 4,
+        "complexite_developpement": 1,
+        "disponibilite": 4
+      },
+      "Serverless": {
+        "cout": 5,
+        "performance": 2,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 5,
+        "complexite_developpement": 4,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "payments",
+      "notifications",
+      "realtime_events",
+      "admin_panel",
+      "api_gateway",
+      "async_queue",
+      "audit_security"
+    ],
+    "risks": [
+      "strict_security",
+      "low_budget",
+      "cold_start_risk"
+    ]
+  },
+  {
+    "id": "excel_0018",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Serverless",
+    "language": "en",
+    "fr": [
+      "User shall be able to log in using email or mobile number.",
+      "The system shall process and display the changed user information.",
+      "System shall send order confirmation to the user and seller through email or SMS.",
+      "Only admin shall know the percentage of bidders bidding on a particular team, and the system shall display the bidding percentages."
+    ],
+    "nfr": [
+      "The average time for the server to respond, over the question testing set, will be less than or equal to 2 seconds.",
+      "System must authenticate users with the correct username and password before allowing full access, ensuring database safety and secure payments.",
+      "System shall automatically log out inactive users.",
+      "Event-driven processing triggered by webhooks, file uploads, or scheduled jobs.",
+      "Bursty, intermittent traffic with automatic scale-to-zero and pay-per-use pricing."
+    ],
+    "recommended_architecture": "Serverless",
+    "scores": {
+      "Monolithique": {
+        "cout": 3,
+        "performance": 4,
+        "scalabilite": 2,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 5,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 4,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 3,
+        "complexite_developpement": 2,
+        "disponibilite": 4
+      },
+      "Serverless": {
+        "cout": 5,
+        "performance": 3,
+        "scalabilite": 5,
+        "securite": 5,
+        "maintenabilite": 4,
+        "complexite_developpement": 4,
+        "disponibilite": 5
+      }
+    },
+    "components": [
+      "auth",
+      "orders_transactions",
+      "notifications",
+      "admin_panel",
+      "api_gateway",
+      "async_queue",
+      "audit_security"
+    ],
+    "risks": [
+      "strict_security",
+      "low_budget",
+      "cold_start_risk",
+      "missing_budget"
+    ]
+  },
+  {
+    "id": "synth_0128",
+    "source_type": "synthetic_augmented",
+    "domain": "Synth_Microservices_en",
+    "language": "en",
+    "fr": [
+      "The platform ingests real-time telemetry streams and webhook events.",
+      "The application shall generate usage metrics and KPI summaries.",
+      "Users can upload, store, and preview PDF documents and media files.",
+      "The system shall provide full-text search across available resources."
+    ],
+    "nfr": [
+      "Fine-grained horizontal scaling for high-load search and payment modules.",
+      "Multiple independent teams need autonomous deployments and fault isolation per domain.",
+      "The platform must support 10,000+ concurrent users with 99.99% high availability.",
+      "Strict security isolation, encryption, and resilient distributed failover are mandatory."
+    ],
+    "recommended_architecture": "Microservices",
+    "scores": {
+      "Monolithique": {
+        "cout": 5,
+        "performance": 3,
+        "scalabilite": 2,
+        "securite": 4,
+        "maintenabilite": 2,
+        "complexite_developpement": 3,
+        "disponibilite": 2
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 4,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 5,
+        "complexite_developpement": 1,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 2,
+        "performance": 3,
+        "scalabilite": 5,
+        "securite": 2,
+        "maintenabilite": 3,
+        "complexite_developpement": 3,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "catalog_search",
+      "analytics_reporting",
+      "realtime_events",
+      "media_storage",
+      "api_gateway",
+      "cache_redis",
+      "async_queue",
+      "audit_security"
+    ],
+    "risks": [
+      "high_concurrency",
+      "strict_security",
+      "distributed_complexity"
+    ]
+  },
+  {
+    "id": "synth_0229",
+    "source_type": "synthetic_augmented",
+    "domain": "Synth_Monolithique_fr",
+    "language": "fr",
+    "fr": [
+      "L'utilisateur peut régler ses factures et télécharger ses reçus de paiement.",
+      "Le back-office permet de configurer les règles métier et consulter les journaux."
+    ],
+    "nfr": [
+      "Trafic modéré jusqu'à 300 utilisateurs simultanés avec déploiement simple sur serveur unique.",
+      "Temps de réponse inférieur à 500 ms sans surcharge réseau inter-services."
+    ],
+    "recommended_architecture": "Monolithique",
+    "scores": {
+      "Monolithique": {
+        "cout": 5,
+        "performance": 4,
+        "scalabilite": 2,
+        "securite": 4,
+        "maintenabilite": 3,
+        "complexite_developpement": 5,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 4,
+        "scalabilite": 5,
+        "securite": 2,
+        "maintenabilite": 2,
+        "complexite_developpement": 3,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 5,
+        "performance": 4,
+        "scalabilite": 4,
+        "securite": 3,
+        "maintenabilite": 3,
+        "complexite_developpement": 4,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "payments",
+      "admin_panel",
+      "cache_redis"
+    ],
+    "risks": [
+      "low_budget",
+      "rapid_mvp"
+    ]
+  },
+  {
+    "id": "excel_0296",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Microservices",
+    "language": "en",
+    "fr": [
+      "System shall be able to change the background used in the user interfaces of the sub-apps and main application, excluding external resources.",
+      "The user shall be able to view their Class Schedule and Holidays Schedule in the main screen of this module.",
+      "Password retrieval via email shall be automated.",
+      "System shall allow up to three reattempts for unsuccessful login and display supported languages for successful login.",
+      "The user shall be able to notify the recipient that their item has been shipped."
+    ],
+    "nfr": [
+      "Science analysis software shall be integrated into the NASA approved data repository.",
+      "Card verification time must not exceed 0.8 seconds under normal server workload and 1 second under peak workload.",
+      "Fine-grained horizontal scaling for high-load search and payment modules.",
+      "Strict security isolation, encryption, and resilient distributed failover are mandatory."
+    ],
+    "recommended_architecture": "Microservices",
+    "scores": {
+      "Monolithique": {
+        "cout": 3,
+        "performance": 3,
+        "scalabilite": 2,
+        "securite": 3,
+        "maintenabilite": 2,
+        "complexite_developpement": 5,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 1,
+        "performance": 4,
+        "scalabilite": 5,
+        "securite": 3,
+        "maintenabilite": 5,
+        "complexite_developpement": 2,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 4,
+        "performance": 2,
+        "scalabilite": 3,
+        "securite": 3,
+        "maintenabilite": 4,
+        "complexite_developpement": 2,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "auth",
+      "notifications",
+      "api_gateway",
+      "cache_redis",
+      "async_queue",
+      "audit_security"
+    ],
+    "risks": [
+      "high_concurrency",
+      "strict_security",
+      "distributed_complexity",
+      "missing_budget"
+    ]
+  },
+  {
+    "id": "synth_0109",
+    "source_type": "synthetic_augmented",
+    "domain": "Synth_Monolithique_en",
+    "language": "en",
+    "fr": [
+      "The administrator can manage user accounts, permissions, and system settings.",
+      "Users can pay invoices securely via integrated payment gateways.",
+      "The platform shall support role-based access control for users and admins.",
+      "Customers can place orders, track order status, and view purchase history."
+    ],
+    "nfr": [
+      "Moderate load up to 300 concurrent users with simple single-server deployment.",
+      "The application must maintain strong transactional consistency and low operational complexity.",
+      "All sensitive data and passwords must be encrypted using TLS and strong hashing."
+    ],
+    "recommended_architecture": "Monolithique",
+    "scores": {
+      "Monolithique": {
+        "cout": 5,
+        "performance": 3,
+        "scalabilite": 2,
+        "securite": 4,
+        "maintenabilite": 5,
+        "complexite_developpement": 4,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 3,
+        "scalabilite": 4,
+        "securite": 3,
+        "maintenabilite": 3,
+        "complexite_developpement": 2,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 4,
+        "performance": 3,
+        "scalabilite": 4,
+        "securite": 4,
+        "maintenabilite": 3,
+        "complexite_developpement": 4,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "auth",
+      "orders_transactions",
+      "payments",
+      "admin_panel",
+      "cache_redis",
+      "audit_security"
+    ],
+    "risks": [
+      "strict_security",
+      "low_budget",
+      "rapid_mvp",
+      "missing_budget"
+    ]
+  },
+  {
+    "id": "excel_0037",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Monolithique",
+    "language": "en",
+    "fr": [
+      "Users shall be able to log in using a username and password, which must match the authentication criteria. If the login is successful, users can access the provided functionalities of the system.",
+      "Crafty kids corner shall offer user management features in the admin panel for managing accounts and permissions.",
+      "The system shall allow curators to configure deposit forms specific to collections.",
+      "The user shall be able to select if their class Repeats or Does not repeat.",
+      "The system shall be able to automatically assign ownership of any asset to the department if the asset is assigned to a DA group member or an authorized inventory group member."
+    ],
+    "nfr": [
+      "User shall/will be subject to role-based access control, restricting access based on assigned roles.",
+      "System shall interact with SQL Server for server functionalities.",
+      "System shall generate persistent URLs for datasets to ensure easy future access.",
+      "Moderate load up to 300 concurrent users with simple single-server deployment.",
+      "Small development team (2-4 developers) with tight budget and fast MVP delivery."
+    ],
+    "recommended_architecture": "Monolithique",
+    "scores": {
+      "Monolithique": {
+        "cout": 5,
+        "performance": 3,
+        "scalabilite": 2,
+        "securite": 4,
+        "maintenabilite": 3,
+        "complexite_developpement": 5,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 1,
+        "performance": 3,
+        "scalabilite": 4,
+        "securite": 3,
+        "maintenabilite": 4,
+        "complexite_developpement": 1,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 3,
+        "performance": 2,
+        "scalabilite": 4,
+        "securite": 4,
+        "maintenabilite": 3,
+        "complexite_developpement": 2,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "auth",
+      "admin_panel",
+      "cache_redis"
+    ],
+    "risks": [
+      "low_budget",
+      "rapid_mvp"
+    ]
+  },
+  {
+    "id": "excel_0300",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Serverless",
+    "language": "en",
+    "fr": [
+      "Users will be able to view the High Scores list that is located on the MultiMahjongServer",
+      "User shall be able to link BADCamp attendees to their sponsorship page, to showcase attendance.",
+      "The system shall allow administrators to update restaurant owner information."
+    ],
+    "nfr": [
+      "User shall/will experience a system capable of supporting the addition of new features without requiring a complete system overhaul.",
+      "The system shall be able to create a test environment for the web order system.",
+      "Event-driven processing triggered by webhooks, file uploads, or scheduled jobs.",
+      "Bursty, intermittent traffic with automatic scale-to-zero and pay-per-use pricing."
+    ],
+    "recommended_architecture": "Serverless",
+    "scores": {
+      "Monolithique": {
+        "cout": 2,
+        "performance": 3,
+        "scalabilite": 2,
+        "securite": 5,
+        "maintenabilite": 4,
+        "complexite_developpement": 4,
+        "disponibilite": 4
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 4,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 2,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 5,
+        "performance": 4,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 4,
+        "disponibilite": 3
+      }
+    },
+    "components": [
+      "auth",
+      "catalog_search",
+      "admin_panel",
+      "api_gateway",
+      "async_queue"
+    ],
+    "risks": [
+      "low_budget",
+      "cold_start_risk"
+    ]
+  },
+  {
+    "id": "synth_0241",
+    "source_type": "synthetic_augmented",
+    "domain": "Synth_Monolithique_en",
+    "language": "en",
+    "fr": [
+      "Customers can place orders, track order status, and view purchase history.",
+      "A back-office interface allows staff to configure business rules."
+    ],
+    "nfr": [
+      "Moderate load up to 300 concurrent users with simple single-server deployment.",
+      "The application must maintain strong transactional consistency and low operational complexity.",
+      "Small development team (2-4 developers) with tight budget and fast MVP delivery.",
+      "All sensitive data and passwords must be encrypted using TLS and strong hashing."
+    ],
+    "recommended_architecture": "Monolithique",
+    "scores": {
+      "Monolithique": {
+        "cout": 5,
+        "performance": 4,
+        "scalabilite": 2,
+        "securite": 5,
+        "maintenabilite": 4,
+        "complexite_developpement": 5,
+        "disponibilite": 2
+      },
+      "Microservices": {
+        "cout": 1,
+        "performance": 3,
+        "scalabilite": 5,
+        "securite": 3,
+        "maintenabilite": 3,
+        "complexite_developpement": 1,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 4,
+        "performance": 3,
+        "scalabilite": 5,
+        "securite": 3,
+        "maintenabilite": 4,
+        "complexite_developpement": 2,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "orders_transactions",
+      "admin_panel",
+      "cache_redis",
+      "audit_security"
+    ],
+    "risks": [
+      "strict_security",
+      "low_budget",
+      "rapid_mvp",
+      "missing_team_size"
+    ]
+  },
+  {
+    "id": "excel_0066",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Serverless",
+    "language": "en",
+    "fr": [
+      "Adobe Illustrator shall function with a minimum of 8 GB of RAM.",
+      "The system shall enable securing data within spreadsheets using electronic signatures.",
+      "When in billing mode, a surface computer shall display a representation of  every meal ordered that may each be dragged into a payment.",
+      "Customer shall be able to cancel the order."
+    ],
+    "nfr": [
+      "System shall restrict communication during user/license validation (use https).",
+      "The overall program shall be as reliable as its least reliable component.",
+      "Zero server management required with automatic cloud elasticity.",
+      "Event-driven processing triggered by webhooks, file uploads, or scheduled jobs."
+    ],
+    "recommended_architecture": "Serverless",
+    "scores": {
+      "Monolithique": {
+        "cout": 4,
+        "performance": 3,
+        "scalabilite": 2,
+        "securite": 5,
+        "maintenabilite": 4,
+        "complexite_developpement": 4,
+        "disponibilite": 4
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 4,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 3,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 4,
+        "performance": 4,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 5,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "orders_transactions",
+      "payments",
+      "api_gateway",
+      "async_queue"
+    ],
+    "risks": [
+      "low_budget",
+      "cold_start_risk"
+    ]
+  },
+  {
+    "id": "synth_0281",
+    "source_type": "synthetic_augmented",
+    "domain": "Synth_Microservices_en",
+    "language": "en",
+    "fr": [
+      "Users can upload, store, and preview PDF documents and media files.",
+      "The system shall manage shopping carts, checkout workflows, and invoices.",
+      "The system shall trigger event-driven workflows upon incoming messages.",
+      "The application shall generate usage metrics and KPI summaries.",
+      "The platform shall support role-based access control for users and admins.",
+      "Users can search and filter catalog items by category and keywords."
+    ],
+    "nfr": [
+      "Multiple independent teams need autonomous deployments and fault isolation per domain.",
+      "The platform must support 10,000+ concurrent users with 99.99% high availability.",
+      "Fine-grained horizontal scaling for high-load search and payment modules.",
+      "All sensitive data and passwords must be encrypted using TLS and strong hashing."
+    ],
+    "recommended_architecture": "Microservices",
+    "scores": {
+      "Monolithique": {
+        "cout": 4,
+        "performance": 3,
+        "scalabilite": 2,
+        "securite": 2,
+        "maintenabilite": 2,
+        "complexite_developpement": 4,
+        "disponibilite": 2
+      },
+      "Microservices": {
+        "cout": 1,
+        "performance": 5,
+        "scalabilite": 4,
+        "securite": 4,
+        "maintenabilite": 5,
+        "complexite_developpement": 2,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 3,
+        "performance": 3,
+        "scalabilite": 3,
+        "securite": 3,
+        "maintenabilite": 3,
+        "complexite_developpement": 2,
+        "disponibilite": 5
+      }
+    },
+    "components": [
+      "auth",
+      "catalog_search",
+      "orders_transactions",
+      "analytics_reporting",
+      "realtime_events",
+      "media_storage",
+      "api_gateway",
+      "async_queue",
+      "audit_security"
+    ],
+    "risks": [
+      "high_concurrency",
+      "strict_security",
+      "distributed_complexity",
+      "missing_team_size"
+    ]
+  },
+  {
+    "id": "excel_0123",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Serverless",
+    "language": "en",
+    "fr": [
+      "The LMS shall allow searching for items by author, title, or keywords.",
+      "A team member shall meet with DIS/cloud.gov to determine requirements for the beta.nsf.gov ATO.",
+      "The APAF system shall acquire from ESOC the telemetry data of the ASPERA-3 Experiment and Mars Express Orbit/Attitude.",
+      "System shall output temperature trigger exceeded status if temperature limit is exceeded."
+    ],
+    "nfr": [
+      "The system shall be intuitive and self explanatory.",
+      "The system shall be able to retrieve and display frequently accessed cases (within the last 2 months) within 5-8 seconds regardless of data volume.",
+      "Zero server management required with automatic cloud elasticity.",
+      "Minimal idle cost while tolerating occasional cold-start latency."
+    ],
+    "recommended_architecture": "Serverless",
+    "scores": {
+      "Monolithique": {
+        "cout": 3,
+        "performance": 4,
+        "scalabilite": 3,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 4,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 3,
+        "performance": 3,
+        "scalabilite": 5,
+        "securite": 5,
+        "maintenabilite": 5,
+        "complexite_developpement": 2,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 5,
+        "performance": 3,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 4,
+        "disponibilite": 5
+      }
+    },
+    "components": [
+      "auth",
+      "catalog_search",
+      "realtime_events",
+      "async_queue"
+    ],
+    "risks": [
+      "low_budget",
+      "cold_start_risk",
+      "missing_budget"
+    ]
+  },
+  {
+    "id": "synth_0284",
+    "source_type": "synthetic_augmented",
+    "domain": "Synth_Microservices_en",
+    "language": "en",
+    "fr": [
+      "The application shall archive uploaded files in object storage.",
+      "Users can search and filter catalog items by category and keywords.",
+      "The platform shall support role-based access control for users and admins.",
+      "The platform ingests real-time telemetry streams and webhook events."
+    ],
+    "nfr": [
+      "The platform must support 10,000+ concurrent users with 99.99% high availability.",
+      "Fine-grained horizontal scaling for high-load search and payment modules.",
+      "All sensitive data and passwords must be encrypted using TLS and strong hashing."
+    ],
+    "recommended_architecture": "Microservices",
+    "scores": {
+      "Monolithique": {
+        "cout": 4,
+        "performance": 2,
+        "scalabilite": 2,
+        "securite": 3,
+        "maintenabilite": 2,
+        "complexite_developpement": 4,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 3,
+        "performance": 3,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 5,
+        "complexite_developpement": 2,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 2,
+        "performance": 3,
+        "scalabilite": 4,
+        "securite": 3,
+        "maintenabilite": 2,
+        "complexite_developpement": 3,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "auth",
+      "catalog_search",
+      "realtime_events",
+      "media_storage",
+      "api_gateway",
+      "cache_redis",
+      "async_queue",
+      "audit_security"
+    ],
+    "risks": [
+      "high_concurrency",
+      "strict_security",
+      "distributed_complexity",
+      "missing_budget"
+    ]
+  },
+  {
+    "id": "synth_0125",
+    "source_type": "synthetic_augmented",
+    "domain": "Synth_Microservices_en",
+    "language": "en",
+    "fr": [
+      "A back-office interface allows staff to configure business rules.",
+      "Administrators can view analytics dashboards and export monthly reports.",
+      "Customers can place orders, track order status, and view purchase history.",
+      "Users must be able to reset their password and manage their profile.",
+      "Users can pay invoices securely via integrated payment gateways.",
+      "Users receive real-time alerts when important status changes occur."
+    ],
+    "nfr": [
+      "Fine-grained horizontal scaling for high-load search and payment modules.",
+      "Strict security isolation, encryption, and resilient distributed failover are mandatory.",
+      "Multiple independent teams need autonomous deployments and fault isolation per domain.",
+      "The platform must support 10,000+ concurrent users with 99.99% high availability.",
+      "All sensitive data and passwords must be encrypted using TLS and strong hashing."
+    ],
+    "recommended_architecture": "Microservices",
+    "scores": {
+      "Monolithique": {
+        "cout": 5,
+        "performance": 4,
+        "scalabilite": 1,
+        "securite": 3,
+        "maintenabilite": 2,
+        "complexite_developpement": 4,
+        "disponibilite": 2
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 4,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 5,
+        "complexite_developpement": 3,
+        "disponibilite": 4
+      },
+      "Serverless": {
+        "cout": 3,
+        "performance": 2,
+        "scalabilite": 4,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 2,
+        "disponibilite": 3
+      }
+    },
+    "components": [
+      "auth",
+      "orders_transactions",
+      "payments",
+      "analytics_reporting",
+      "notifications",
+      "admin_panel",
+      "api_gateway",
+      "cache_redis",
+      "async_queue",
+      "audit_security"
+    ],
+    "risks": [
+      "high_concurrency",
+      "strict_security",
+      "distributed_complexity"
+    ]
+  },
+  {
+    "id": "excel_0058",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Monolithique",
+    "language": "en",
+    "fr": [
+      "Customer shall able to order item from wallet amount",
+      "System shall display a successful message if permissions are granted or proceed without retrieving social media information if permissions are denied.",
+      "The system shall conditionally display a launcher to the Student handbook-app on the main menu, only when the Dutch language is selected."
+    ],
+    "nfr": [
+      "System interfaces must allow customization, including menu contents, screen layout, function keys, colors, and fonts.",
+      "System shall enforce limitations on duplicate registrations to maintain system integrity.",
+      "Small development team (2-4 developers) with tight budget and fast MVP delivery.",
+      "The application must maintain strong transactional consistency and low operational complexity."
+    ],
+    "recommended_architecture": "Monolithique",
+    "scores": {
+      "Monolithique": {
+        "cout": 5,
+        "performance": 4,
+        "scalabilite": 2,
+        "securite": 4,
+        "maintenabilite": 3,
+        "complexite_developpement": 5,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 1,
+        "performance": 3,
+        "scalabilite": 5,
+        "securite": 2,
+        "maintenabilite": 4,
+        "complexite_developpement": 2,
+        "disponibilite": 4
+      },
+      "Serverless": {
+        "cout": 4,
+        "performance": 2,
+        "scalabilite": 5,
+        "securite": 3,
+        "maintenabilite": 3,
+        "complexite_developpement": 3,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "auth",
+      "orders_transactions",
+      "notifications",
+      "cache_redis"
+    ],
+    "risks": [
+      "low_budget",
+      "rapid_mvp"
+    ]
+  },
+  {
+    "id": "excel_0079",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Monolithique",
+    "language": "en",
+    "fr": [
+      "The system shall offer built-in analytics to track marketing activities, user sessions, engagement metrics, and campaign performance.",
+      "Products will be organized into multi-tiered categories in inventory management.",
+      "The system shall specify the content, format, and criteria for generating reports and other data outputs.",
+      "A Data Consuming User shall be able to change currency display."
+    ],
+    "nfr": [
+      "System shall offer customizable configuration options to meet diverse user needs and preferences.",
+      "Maintaining the database will be facilitated by a commercial database and the application server.",
+      "Moderate load up to 300 concurrent users with simple single-server deployment.",
+      "The application must maintain strong transactional consistency and low operational complexity."
+    ],
+    "recommended_architecture": "Monolithique",
+    "scores": {
+      "Monolithique": {
+        "cout": 5,
+        "performance": 4,
+        "scalabilite": 2,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 5,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 3,
+        "performance": 3,
+        "scalabilite": 5,
+        "securite": 2,
+        "maintenabilite": 3,
+        "complexite_developpement": 3,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 4,
+        "performance": 2,
+        "scalabilite": 4,
+        "securite": 3,
+        "maintenabilite": 4,
+        "complexite_developpement": 2,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "auth",
+      "catalog_search",
+      "analytics_reporting",
+      "admin_panel"
+    ],
+    "risks": [
+      "low_budget",
+      "rapid_mvp"
+    ]
+  },
+  {
+    "id": "excel_0103",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Monolithique",
+    "language": "en",
+    "fr": [
+      "The system shall allow users to convert a score to a playable format.",
+      "System shall display the categories available to the user.",
+      "User shall be able to prepopulate DMP information from other institutional systems."
+    ],
+    "nfr": [
+      "The product shall be able support 1000 simultaneous users.",
+      "System shall implement standard web security measures.",
+      "System shall be compatible with specified platforms.",
+      "Moderate load up to 300 concurrent users with simple single-server deployment.",
+      "Small development team (2-4 developers) with tight budget and fast MVP delivery."
+    ],
+    "recommended_architecture": "Monolithique",
+    "scores": {
+      "Monolithique": {
+        "cout": 5,
+        "performance": 4,
+        "scalabilite": 2,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 5,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 1,
+        "performance": 2,
+        "scalabilite": 5,
+        "securite": 3,
+        "maintenabilite": 2,
+        "complexite_developpement": 1,
+        "disponibilite": 4
+      },
+      "Serverless": {
+        "cout": 3,
+        "performance": 4,
+        "scalabilite": 4,
+        "securite": 3,
+        "maintenabilite": 2,
+        "complexite_developpement": 3,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "auth",
+      "cache_redis",
+      "audit_security"
+    ],
+    "risks": [
+      "strict_security",
+      "low_budget",
+      "rapid_mvp"
+    ]
+  },
+  {
+    "id": "excel_0011",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Microservices",
+    "language": "en",
+    "fr": [
+      "Users will be able to view the High Scores list that is located on the MultiMahjongServer",
+      "The system shall be able, in accordance with the rules on delays for each transaction, to automatically transmit alert messages to senders/replier/administrator when, f.i. a onstraint on delay for reply is not fulfilled.",
+      "A MySQL database will be used to store all information required to answer questions.",
+      "User shall attempt the examination within the allocated time."
+    ],
+    "nfr": [
+      "System shall allow input of numbers, operands, special symbols, and letters.",
+      "FABS user shall download the uploaded FABS file for record-keeping and review purposes.",
+      "System shall optimize query execution for performance improvement using indexing and caching mechanisms to enhance query response times.",
+      "The platform must support 10,000+ concurrent users with 99.99% high availability.",
+      "Strict security isolation, encryption, and resilient distributed failover are mandatory."
+    ],
+    "recommended_architecture": "Microservices",
+    "scores": {
+      "Monolithique": {
+        "cout": 4,
+        "performance": 3,
+        "scalabilite": 2,
+        "securite": 2,
+        "maintenabilite": 2,
+        "complexite_developpement": 3,
+        "disponibilite": 2
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 3,
+        "scalabilite": 5,
+        "securite": 3,
+        "maintenabilite": 4,
+        "complexite_developpement": 1,
+        "disponibilite": 4
+      },
+      "Serverless": {
+        "cout": 4,
+        "performance": 4,
+        "scalabilite": 5,
+        "securite": 3,
+        "maintenabilite": 3,
+        "complexite_developpement": 2,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "auth",
+      "catalog_search",
+      "orders_transactions",
+      "notifications",
+      "admin_panel",
+      "api_gateway",
+      "cache_redis",
+      "async_queue",
+      "audit_security"
+    ],
+    "risks": [
+      "high_concurrency",
+      "strict_security",
+      "distributed_complexity"
+    ]
+  },
+  {
+    "id": "synth_0243",
+    "source_type": "synthetic_augmented",
+    "domain": "Synth_Serverless_en",
+    "language": "en",
+    "fr": [
+      "Users receive real-time alerts when important status changes occur.",
+      "Users can upload, store, and preview PDF documents and media files.",
+      "Administrators can view analytics dashboards and export monthly reports."
+    ],
+    "nfr": [
+      "Bursty, intermittent traffic with automatic scale-to-zero and pay-per-use pricing.",
+      "Minimal idle cost while tolerating occasional cold-start latency."
+    ],
+    "recommended_architecture": "Serverless",
+    "scores": {
+      "Monolithique": {
+        "cout": 3,
+        "performance": 4,
+        "scalabilite": 3,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 4,
+        "disponibilite": 4
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 4,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 5,
+        "complexite_developpement": 2,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 5,
+        "performance": 3,
+        "scalabilite": 4,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 4,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "analytics_reporting",
+      "notifications",
+      "media_storage",
+      "api_gateway",
+      "async_queue"
+    ],
+    "risks": [
+      "low_budget",
+      "cold_start_risk"
+    ]
+  },
+  {
+    "id": "excel_0177",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Serverless",
+    "language": "en",
+    "fr": [
+      "Admin shall be able to add promo codes and offers.",
+      "Users shall be able to view search results in a list containing details like restaurant name, contact information, distance, price, description, links, and sort/filter the results by various criteria.",
+      "User shall be able to send audio, video, and image attachments, with supported formats and a maximum file size of 2MB per message."
+    ],
+    "nfr": [
+      "User shall be advised to use genuine antivirus software.",
+      "The system shall have a responsive user interface (User).",
+      "The system shall provide clear instructions and error messages to guide users.",
+      "Event-driven processing triggered by webhooks, file uploads, or scheduled jobs.",
+      "Minimal idle cost while tolerating occasional cold-start latency."
+    ],
+    "recommended_architecture": "Serverless",
+    "scores": {
+      "Monolithique": {
+        "cout": 4,
+        "performance": 4,
+        "scalabilite": 2,
+        "securite": 5,
+        "maintenabilite": 4,
+        "complexite_developpement": 4,
+        "disponibilite": 2
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 4,
+        "scalabilite": 4,
+        "securite": 5,
+        "maintenabilite": 4,
+        "complexite_developpement": 2,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 5,
+        "performance": 2,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 3,
+        "complexite_developpement": 3,
+        "disponibilite": 5
+      }
+    },
+    "components": [
+      "auth",
+      "catalog_search",
+      "notifications",
+      "media_storage",
+      "admin_panel",
+      "api_gateway",
+      "async_queue"
+    ],
+    "risks": [
+      "low_budget",
+      "cold_start_risk",
+      "missing_budget"
+    ]
+  },
+  {
+    "id": "synth_0050",
+    "source_type": "synthetic_augmented",
+    "domain": "Synth_Microservices_en",
+    "language": "en",
+    "fr": [
+      "The system shall allow users to create an account and log in securely.",
+      "The system shall trigger event-driven workflows upon incoming messages.",
+      "A back-office interface allows staff to configure business rules.",
+      "Administrators can view analytics dashboards and export monthly reports.",
+      "Users receive real-time alerts when important status changes occur."
+    ],
+    "nfr": [
+      "Fine-grained horizontal scaling for high-load search and payment modules.",
+      "Strict security isolation, encryption, and resilient distributed failover are mandatory.",
+      "Multiple independent teams need autonomous deployments and fault isolation per domain.",
+      "The platform must support 10,000+ concurrent users with 99.99% high availability.",
+      "All sensitive data and passwords must be encrypted using TLS and strong hashing."
+    ],
+    "recommended_architecture": "Microservices",
+    "scores": {
+      "Monolithique": {
+        "cout": 5,
+        "performance": 4,
+        "scalabilite": 1,
+        "securite": 4,
+        "maintenabilite": 2,
+        "complexite_developpement": 4,
+        "disponibilite": 2
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 4,
+        "scalabilite": 4,
+        "securite": 5,
+        "maintenabilite": 4,
+        "complexite_developpement": 2,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 4,
+        "performance": 3,
+        "scalabilite": 4,
+        "securite": 4,
+        "maintenabilite": 3,
+        "complexite_developpement": 3,
+        "disponibilite": 3
+      }
+    },
+    "components": [
+      "auth",
+      "analytics_reporting",
+      "notifications",
+      "realtime_events",
+      "admin_panel",
+      "api_gateway",
+      "cache_redis",
+      "audit_security"
+    ],
+    "risks": [
+      "high_concurrency",
+      "strict_security",
+      "distributed_complexity",
+      "missing_team_size"
+    ]
+  },
+  {
+    "id": "synth_0152",
+    "source_type": "synthetic_augmented",
+    "domain": "Synth_Microservices_en",
+    "language": "en",
+    "fr": [
+      "Users can pay invoices securely via integrated payment gateways.",
+      "A back-office interface allows staff to configure business rules.",
+      "Users can search and filter catalog items by category and keywords.",
+      "The application shall generate usage metrics and KPI summaries.",
+      "The system shall manage shopping carts, checkout workflows, and invoices."
+    ],
+    "nfr": [
+      "Fine-grained horizontal scaling for high-load search and payment modules.",
+      "The platform must support 10,000+ concurrent users with 99.99% high availability.",
+      "Strict security isolation, encryption, and resilient distributed failover are mandatory.",
+      "All sensitive data and passwords must be encrypted using TLS and strong hashing."
+    ],
+    "recommended_architecture": "Microservices",
+    "scores": {
+      "Monolithique": {
+        "cout": 4,
+        "performance": 2,
+        "scalabilite": 2,
+        "securite": 3,
+        "maintenabilite": 3,
+        "complexite_developpement": 4,
+        "disponibilite": 2
+      },
+      "Microservices": {
+        "cout": 3,
+        "performance": 3,
+        "scalabilite": 4,
+        "securite": 5,
+        "maintenabilite": 4,
+        "complexite_developpement": 2,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 3,
+        "performance": 4,
+        "scalabilite": 4,
+        "securite": 2,
+        "maintenabilite": 2,
+        "complexite_developpement": 3,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "catalog_search",
+      "orders_transactions",
+      "payments",
+      "analytics_reporting",
+      "admin_panel",
+      "api_gateway",
+      "cache_redis",
+      "async_queue",
+      "audit_security"
+    ],
+    "risks": [
+      "high_concurrency",
+      "strict_security",
+      "distributed_complexity",
+      "missing_team_size"
+    ]
+  },
+  {
+    "id": "synth_0168",
+    "source_type": "synthetic_augmented",
+    "domain": "Synth_Serverless_fr",
+    "language": "fr",
+    "fr": [
+      "Le système envoie des notifications automatiques par email et SMS lors des événements clés.",
+      "L'utilisateur peut créer un compte et s'authentifier par email et mot de passe.",
+      "L'utilisateur peut régler ses factures et télécharger ses reçus de paiement."
+    ],
+    "nfr": [
+      "Charge très intermittente avec pics soudains et paiement uniquement à l'exécution (pay-per-use).",
+      "Traitement événementiel asynchrone déclenché par webhooks, fichiers importés ou capteurs IoT.",
+      "Aucune gestion d'infrastructure serveur souhaitée avec mise à l'échelle automatique à zéro.",
+      "Coût d'hébergement minimal hors périodes d'activité avec tolérance aux démarrages à froid."
+    ],
+    "recommended_architecture": "Serverless",
+    "scores": {
+      "Monolithique": {
+        "cout": 3,
+        "performance": 3,
+        "scalabilite": 2,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 4,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 4,
+        "scalabilite": 4,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 1,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 5,
+        "performance": 3,
+        "scalabilite": 4,
+        "securite": 3,
+        "maintenabilite": 4,
+        "complexite_developpement": 3,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "auth",
+      "payments",
+      "notifications",
+      "api_gateway",
+      "async_queue"
+    ],
+    "risks": [
+      "low_budget",
+      "cold_start_risk",
+      "missing_team_size"
+    ]
+  },
+  {
+    "id": "synth_0136",
+    "source_type": "synthetic_augmented",
+    "domain": "Synth_Monolithique_fr",
+    "language": "fr",
+    "fr": [
+      "Le système génère des indicateurs de performance et des bilans mensuels.",
+      "Les utilisateurs peuvent importer, stocker et prévisualiser des documents PDF et images."
+    ],
+    "nfr": [
+      "Temps de réponse inférieur à 500 ms sans surcharge réseau inter-services.",
+      "L'application doit être facile à maintenir avec un code unifié et des transactions ACID simples.",
+      "Budget limité et équipe réduite de 2 à 4 développeurs avec mise en production rapide (MVP).",
+      "Trafic modéré jusqu'à 300 utilisateurs simultanés avec déploiement simple sur serveur unique."
+    ],
+    "recommended_architecture": "Monolithique",
+    "scores": {
+      "Monolithique": {
+        "cout": 5,
+        "performance": 4,
+        "scalabilite": 3,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 5,
+        "disponibilite": 2
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 3,
+        "scalabilite": 5,
+        "securite": 3,
+        "maintenabilite": 2,
+        "complexite_developpement": 1,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 4,
+        "performance": 4,
+        "scalabilite": 4,
+        "securite": 2,
+        "maintenabilite": 3,
+        "complexite_developpement": 3,
+        "disponibilite": 5
+      }
+    },
+    "components": [
+      "analytics_reporting",
+      "media_storage",
+      "cache_redis"
+    ],
+    "risks": [
+      "low_budget",
+      "rapid_mvp",
+      "missing_budget"
+    ]
+  },
+  {
+    "id": "synth_0234",
+    "source_type": "synthetic_augmented",
+    "domain": "Synth_Serverless_fr",
+    "language": "fr",
+    "fr": [
+      "L'application traite des flux d'événements IoT ou webhooks en temps réel.",
+      "Les utilisateurs peuvent importer, stocker et prévisualiser des documents PDF et images.",
+      "Les utilisateurs reçoivent des alertes en cas de mise à jour de leur dossier.",
+      "L'administrateur peut consulter des tableaux de bord statistiques et exporter des rapports."
+    ],
+    "nfr": [
+      "Aucune gestion d'infrastructure serveur souhaitée avec mise à l'échelle automatique à zéro.",
+      "Coût d'hébergement minimal hors périodes d'activité avec tolérance aux démarrages à froid.",
+      "Traitement événementiel asynchrone déclenché par webhooks, fichiers importés ou capteurs IoT.",
+      "Toutes les données sensibles et mots de passe doivent être chiffrés (HTTPS/TLS, JWT)."
+    ],
+    "recommended_architecture": "Serverless",
+    "scores": {
+      "Monolithique": {
+        "cout": 3,
+        "performance": 4,
+        "scalabilite": 3,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 4,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 1,
+        "performance": 4,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 3,
+        "complexite_developpement": 2,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 5,
+        "performance": 2,
+        "scalabilite": 5,
+        "securite": 3,
+        "maintenabilite": 4,
+        "complexite_developpement": 3,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "analytics_reporting",
+      "notifications",
+      "realtime_events",
+      "media_storage",
+      "api_gateway",
+      "audit_security"
+    ],
+    "risks": [
+      "strict_security",
+      "low_budget",
+      "cold_start_risk"
+    ]
+  },
+  {
+    "id": "synth_0141",
+    "source_type": "synthetic_augmented",
+    "domain": "Synth_Serverless_fr",
+    "language": "fr",
+    "fr": [
+      "L'application traite des flux d'événements IoT ou webhooks en temps réel.",
+      "L'utilisateur peut régler ses factures et télécharger ses reçus de paiement.",
+      "Les utilisateurs peuvent importer, stocker et prévisualiser des documents PDF et images."
+    ],
+    "nfr": [
+      "Traitement événementiel asynchrone déclenché par webhooks, fichiers importés ou capteurs IoT.",
+      "Aucune gestion d'infrastructure serveur souhaitée avec mise à l'échelle automatique à zéro.",
+      "Charge très intermittente avec pics soudains et paiement uniquement à l'exécution (pay-per-use).",
+      "Toutes les données sensibles et mots de passe doivent être chiffrés (HTTPS/TLS, JWT)."
+    ],
+    "recommended_architecture": "Serverless",
+    "scores": {
+      "Monolithique": {
+        "cout": 3,
+        "performance": 4,
+        "scalabilite": 2,
+        "securite": 3,
+        "maintenabilite": 3,
+        "complexite_developpement": 4,
+        "disponibilite": 2
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 4,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 2,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 5,
+        "performance": 4,
+        "scalabilite": 5,
+        "securite": 5,
+        "maintenabilite": 5,
+        "complexite_developpement": 5,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "payments",
+      "realtime_events",
+      "media_storage",
+      "api_gateway",
+      "audit_security"
+    ],
+    "risks": [
+      "strict_security",
+      "low_budget",
+      "cold_start_risk",
+      "missing_budget"
+    ]
+  },
+  {
+    "id": "excel_0211",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Monolithique",
+    "language": "en",
+    "fr": [
+      "Users shall remain authenticated until they choose to log out.",
+      "The system shall allow selecting the estimation scale (modified Fibonacci or powers of 2).",
+      "User shall be able to record exercises, repetitions, and the followed diet within the application."
+    ],
+    "nfr": [
+      "The system shall be performant and handle large datasets efficiently.",
+      "The system shall be able to handle 1000 customers logged in concurrently at the same time.",
+      "Moderate load up to 300 concurrent users with simple single-server deployment.",
+      "Response time under 500ms without distributed network overhead."
+    ],
+    "recommended_architecture": "Monolithique",
+    "scores": {
+      "Monolithique": {
+        "cout": 5,
+        "performance": 5,
+        "scalabilite": 2,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 5,
+        "disponibilite": 2
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 4,
+        "scalabilite": 5,
+        "securite": 2,
+        "maintenabilite": 3,
+        "complexite_developpement": 3,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 4,
+        "performance": 3,
+        "scalabilite": 4,
+        "securite": 3,
+        "maintenabilite": 3,
+        "complexite_developpement": 4,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "auth",
+      "cache_redis"
+    ],
+    "risks": [
+      "low_budget",
+      "rapid_mvp",
+      "missing_budget"
+    ]
+  },
+  {
+    "id": "synth_0018",
+    "source_type": "synthetic_augmented",
+    "domain": "Synth_Serverless_en",
+    "language": "en",
+    "fr": [
+      "Users receive real-time alerts when important status changes occur.",
+      "A back-office interface allows staff to configure business rules.",
+      "The platform ingests real-time telemetry streams and webhook events."
+    ],
+    "nfr": [
+      "Zero server management required with automatic cloud elasticity.",
+      "Bursty, intermittent traffic with automatic scale-to-zero and pay-per-use pricing.",
+      "All sensitive data and passwords must be encrypted using TLS and strong hashing."
+    ],
+    "recommended_architecture": "Serverless",
+    "scores": {
+      "Monolithique": {
+        "cout": 3,
+        "performance": 3,
+        "scalabilite": 3,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 3,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 4,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 2,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 5,
+        "performance": 3,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 3,
+        "complexite_developpement": 4,
+        "disponibilite": 5
+      }
+    },
+    "components": [
+      "notifications",
+      "realtime_events",
+      "admin_panel",
+      "api_gateway",
+      "async_queue",
+      "audit_security"
+    ],
+    "risks": [
+      "strict_security",
+      "low_budget",
+      "cold_start_risk"
+    ]
+  },
+  {
+    "id": "excel_0108",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Serverless",
+    "language": "en",
+    "fr": [
+      "System shall allow users to search and book tours by specifying place and number of travelers, providing tour plans with costs, destinations, and accommodations, with redirection to payment gateway for booking.",
+      "System shall be able to provide access to the system through web browsers and mobile applications.",
+      "System shall automatically move some emails to the spam folder and may block the sender of spam messages.",
+      "Users shall be able to voluntarily give up their subsidy through the system.",
+      "The system shall allow site members to create profiles."
+    ],
+    "nfr": [
+      "Performance shall be influenced by the hardware components of the client/customer.",
+      "Users' inputs shall be validated to ensure data integrity and system security.",
+      "In the event of hardware failure or database corruption, a replacement page shall be displayed.",
+      "Bursty, intermittent traffic with automatic scale-to-zero and pay-per-use pricing.",
+      "Event-driven processing triggered by webhooks, file uploads, or scheduled jobs."
+    ],
+    "recommended_architecture": "Serverless",
+    "scores": {
+      "Monolithique": {
+        "cout": 2,
+        "performance": 5,
+        "scalabilite": 2,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 4,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 3,
+        "performance": 4,
+        "scalabilite": 5,
+        "securite": 5,
+        "maintenabilite": 3,
+        "complexite_developpement": 3,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 5,
+        "performance": 3,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 4,
+        "disponibilite": 5
+      }
+    },
+    "components": [
+      "auth",
+      "catalog_search",
+      "payments",
+      "notifications",
+      "media_storage",
+      "async_queue",
+      "audit_security"
+    ],
+    "risks": [
+      "strict_security",
+      "low_budget",
+      "cold_start_risk"
+    ]
+  },
+  {
+    "id": "excel_0258",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Serverless",
+    "language": "en",
+    "fr": [
+      "Admin shall be able to contact between Delivery boy and restaurant to replace or cancel order if items are not available.",
+      "The system shall allow users to have multiple work/school accounts with OneDrive.",
+      "The system shall allow administrators to edit restaurant types, updating the list accordingly.",
+      "System shall be able to indicate the current day on the calendar."
+    ],
+    "nfr": [
+      "System shall process up to 10,000 transactions per minute during normal workload conditions.",
+      "System must provide reports for actions on cases organized by case, user, and in chronological sequence.",
+      "User's authentication credentials shall be encrypted and protected against brute force attacks.",
+      "Event-driven processing triggered by webhooks, file uploads, or scheduled jobs.",
+      "Zero server management required with automatic cloud elasticity."
+    ],
+    "recommended_architecture": "Serverless",
+    "scores": {
+      "Monolithique": {
+        "cout": 3,
+        "performance": 3,
+        "scalabilite": 3,
+        "securite": 3,
+        "maintenabilite": 3,
+        "complexite_developpement": 3,
+        "disponibilite": 4
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 4,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 2,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 5,
+        "performance": 3,
+        "scalabilite": 5,
+        "securite": 5,
+        "maintenabilite": 4,
+        "complexite_developpement": 4,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "auth",
+      "catalog_search",
+      "orders_transactions",
+      "admin_panel",
+      "api_gateway",
+      "async_queue",
+      "audit_security"
+    ],
+    "risks": [
+      "strict_security",
+      "low_budget",
+      "cold_start_risk"
+    ]
+  },
+  {
+    "id": "synth_0256",
+    "source_type": "synthetic_augmented",
+    "domain": "Synth_Monolithique_en",
+    "language": "en",
+    "fr": [
+      "The application shall generate usage metrics and KPI summaries.",
+      "Users can search and filter catalog items by category and keywords."
+    ],
+    "nfr": [
+      "Small development team (2-4 developers) with tight budget and fast MVP delivery.",
+      "The application must maintain strong transactional consistency and low operational complexity.",
+      "Moderate load up to 300 concurrent users with simple single-server deployment.",
+      "Response time under 500ms without distributed network overhead."
+    ],
+    "recommended_architecture": "Monolithique",
+    "scores": {
+      "Monolithique": {
+        "cout": 5,
+        "performance": 4,
+        "scalabilite": 2,
+        "securite": 4,
+        "maintenabilite": 5,
+        "complexite_developpement": 4,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 1,
+        "performance": 3,
+        "scalabilite": 4,
+        "securite": 3,
+        "maintenabilite": 3,
+        "complexite_developpement": 1,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 3,
+        "performance": 3,
+        "scalabilite": 3,
+        "securite": 3,
+        "maintenabilite": 3,
+        "complexite_developpement": 3,
+        "disponibilite": 5
+      }
+    },
+    "components": [
+      "catalog_search",
+      "analytics_reporting",
+      "cache_redis"
+    ],
+    "risks": [
+      "low_budget",
+      "rapid_mvp"
+    ]
+  },
+  {
+    "id": "synth_0097",
+    "source_type": "synthetic_augmented",
+    "domain": "Synth_Monolithique_fr",
+    "language": "fr",
+    "fr": [
+      "Le système propose un moteur de recherche multicritères sur les produits et services.",
+      "Le système archive des pièces jointes volumineuses dans un espace de stockage dédié.",
+      "Le système envoie des notifications automatiques par email et SMS lors des événements clés.",
+      "Le système intègre le paiement en ligne par carte bancaire avec confirmation."
+    ],
+    "nfr": [
+      "Trafic modéré jusqu'à 300 utilisateurs simultanés avec déploiement simple sur serveur unique.",
+      "Temps de réponse inférieur à 500 ms sans surcharge réseau inter-services.",
+      "Toutes les données sensibles et mots de passe doivent être chiffrés (HTTPS/TLS, JWT)."
+    ],
+    "recommended_architecture": "Monolithique",
+    "scores": {
+      "Monolithique": {
+        "cout": 5,
+        "performance": 4,
+        "scalabilite": 2,
+        "securite": 3,
+        "maintenabilite": 4,
+        "complexite_developpement": 5,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 3,
+        "scalabilite": 4,
+        "securite": 3,
+        "maintenabilite": 3,
+        "complexite_developpement": 2,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 4,
+        "performance": 2,
+        "scalabilite": 4,
+        "securite": 3,
+        "maintenabilite": 4,
+        "complexite_developpement": 2,
+        "disponibilite": 3
+      }
+    },
+    "components": [
+      "catalog_search",
+      "payments",
+      "notifications",
+      "media_storage",
+      "cache_redis",
+      "audit_security"
+    ],
+    "risks": [
+      "strict_security",
+      "low_budget",
+      "rapid_mvp"
+    ]
+  },
+  {
+    "id": "excel_0259",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Monolithique",
+    "language": "en",
+    "fr": [
+      "The system shall restrict access to resources based on user roles and permissions.",
+      "The database will use the generic representations from R4.2.2.1 as table names or column headers for easier retrieval of data.",
+      "User shall be able to access the site with three different interfaces based on their role: student, faculty, or administrator.",
+      "System shall validate the entered credentials in the database.",
+      "User shall be able to list basic information about their summit, to inform potential attendees."
+    ],
+    "nfr": [
+      "The only hazard is a user using the device when they should not be, such as while driving.",
+      "System’s back-end servers shall not display a customer’s password and shall only be accessible to authenticated administrators.",
+      "The application must maintain strong transactional consistency and low operational complexity.",
+      "Moderate load up to 300 concurrent users with simple single-server deployment."
+    ],
+    "recommended_architecture": "Monolithique",
+    "scores": {
+      "Monolithique": {
+        "cout": 5,
+        "performance": 3,
+        "scalabilite": 2,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 4,
+        "disponibilite": 4
+      },
+      "Microservices": {
+        "cout": 1,
+        "performance": 2,
+        "scalabilite": 5,
+        "securite": 3,
+        "maintenabilite": 4,
+        "complexite_developpement": 2,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 3,
+        "performance": 3,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 3,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "auth",
+      "catalog_search",
+      "admin_panel",
+      "cache_redis",
+      "audit_security"
+    ],
+    "risks": [
+      "strict_security",
+      "low_budget",
+      "rapid_mvp"
+    ]
+  },
+  {
+    "id": "synth_0017",
+    "source_type": "synthetic_augmented",
+    "domain": "Synth_Microservices_en",
+    "language": "en",
+    "fr": [
+      "The platform ingests real-time telemetry streams and webhook events.",
+      "Users receive real-time alerts when important status changes occur.",
+      "Users can upload, store, and preview PDF documents and media files.",
+      "Users can pay invoices securely via integrated payment gateways."
+    ],
+    "nfr": [
+      "Fine-grained horizontal scaling for high-load search and payment modules.",
+      "Multiple independent teams need autonomous deployments and fault isolation per domain.",
+      "Strict security isolation, encryption, and resilient distributed failover are mandatory.",
+      "The platform must support 10,000+ concurrent users with 99.99% high availability.",
+      "All sensitive data and passwords must be encrypted using TLS and strong hashing."
+    ],
+    "recommended_architecture": "Microservices",
+    "scores": {
+      "Monolithique": {
+        "cout": 3,
+        "performance": 3,
+        "scalabilite": 2,
+        "securite": 2,
+        "maintenabilite": 2,
+        "complexite_developpement": 4,
+        "disponibilite": 1
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 4,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 5,
+        "complexite_developpement": 3,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 4,
+        "performance": 3,
+        "scalabilite": 5,
+        "securite": 3,
+        "maintenabilite": 3,
+        "complexite_developpement": 3,
+        "disponibilite": 3
+      }
+    },
+    "components": [
+      "payments",
+      "notifications",
+      "realtime_events",
+      "media_storage",
+      "api_gateway",
+      "async_queue",
+      "audit_security"
+    ],
+    "risks": [
+      "high_concurrency",
+      "strict_security",
+      "distributed_complexity"
+    ]
+  },
+  {
+    "id": "synth_0080",
+    "source_type": "synthetic_augmented",
+    "domain": "Synth_Microservices_fr",
+    "language": "fr",
+    "fr": [
+      "Les utilisateurs reçoivent des alertes en cas de mise à jour de leur dossier.",
+      "L'application traite des flux d'événements IoT ou webhooks en temps réel.",
+      "Le système propose un moteur de recherche multicritères sur les produits et services.",
+      "Les utilisateurs peuvent importer, stocker et prévisualiser des documents PDF et images.",
+      "Le système doit gérer l'authentification sécurisée et la réinitialisation de mot de passe."
+    ],
+    "nfr": [
+      "Isolation stricte des données sensibles, chiffrement fort et tolérance aux pannes par domaine.",
+      "Plusieurs équipes indépendantes doivent déployer chaque module métier séparément sans interruption.",
+      "Le système doit supporter plus de 10 000 utilisateurs simultanés avec haute disponibilité 99.99%.",
+      "Scalabilité horizontale granulaire sur les modules critiques de paiement et recherche.",
+      "Toutes les données sensibles et mots de passe doivent être chiffrés (HTTPS/TLS, JWT)."
+    ],
+    "recommended_architecture": "Microservices",
+    "scores": {
+      "Monolithique": {
+        "cout": 3,
+        "performance": 3,
+        "scalabilite": 2,
+        "securite": 3,
+        "maintenabilite": 2,
+        "complexite_developpement": 5,
+        "disponibilite": 1
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 4,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 5,
+        "complexite_developpement": 2,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 3,
+        "performance": 2,
+        "scalabilite": 4,
+        "securite": 4,
+        "maintenabilite": 2,
+        "complexite_developpement": 3,
+        "disponibilite": 5
+      }
+    },
+    "components": [
+      "auth",
+      "catalog_search",
+      "notifications",
+      "realtime_events",
+      "media_storage",
+      "api_gateway",
+      "cache_redis",
+      "async_queue",
+      "audit_security"
+    ],
+    "risks": [
+      "high_concurrency",
+      "strict_security",
+      "distributed_complexity",
+      "missing_budget"
+    ]
+  },
+  {
+    "id": "synth_0142",
+    "source_type": "synthetic_augmented",
+    "domain": "Synth_Monolithique_fr",
+    "language": "fr",
+    "fr": [
+      "L'utilisateur peut créer un compte et s'authentifier par email et mot de passe.",
+      "L'application gère le panier, la validation de commande et la facturation."
+    ],
+    "nfr": [
+      "Temps de réponse inférieur à 500 ms sans surcharge réseau inter-services.",
+      "L'application doit être facile à maintenir avec un code unifié et des transactions ACID simples.",
+      "Toutes les données sensibles et mots de passe doivent être chiffrés (HTTPS/TLS, JWT)."
+    ],
+    "recommended_architecture": "Monolithique",
+    "scores": {
+      "Monolithique": {
+        "cout": 5,
+        "performance": 4,
+        "scalabilite": 2,
+        "securite": 4,
+        "maintenabilite": 3,
+        "complexite_developpement": 5,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 1,
+        "performance": 3,
+        "scalabilite": 5,
+        "securite": 3,
+        "maintenabilite": 3,
+        "complexite_developpement": 2,
+        "disponibilite": 4
+      },
+      "Serverless": {
+        "cout": 5,
+        "performance": 2,
+        "scalabilite": 4,
+        "securite": 2,
+        "maintenabilite": 3,
+        "complexite_developpement": 2,
+        "disponibilite": 3
+      }
+    },
+    "components": [
+      "auth",
+      "orders_transactions",
+      "cache_redis",
+      "audit_security"
+    ],
+    "risks": [
+      "strict_security",
+      "low_budget",
+      "rapid_mvp"
+    ]
+  },
+  {
+    "id": "excel_0046",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Monolithique",
+    "language": "en",
+    "fr": [
+      "System shall be able to update the page with links to nearby sites based on the user's location.",
+      "Bidders shall be able to view the bidder leaderboard, including the top three positions, without seeing other bidders' predictions.",
+      "User shall specify bank details for issuing cheques obtained from selling stocks."
+    ],
+    "nfr": [
+      "The system shall perform searches via Dijkstra's shortest path algorithm.",
+      "System shall send alerts (e.g., email, SMS) to users regarding actions taken on alerts upon user request.",
+      "Small development team (2-4 developers) with tight budget and fast MVP delivery.",
+      "The application must maintain strong transactional consistency and low operational complexity."
+    ],
+    "recommended_architecture": "Monolithique",
+    "scores": {
+      "Monolithique": {
+        "cout": 4,
+        "performance": 4,
+        "scalabilite": 1,
+        "securite": 5,
+        "maintenabilite": 5,
+        "complexite_developpement": 5,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 1,
+        "performance": 3,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 3,
+        "complexite_developpement": 2,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 4,
+        "performance": 3,
+        "scalabilite": 3,
+        "securite": 4,
+        "maintenabilite": 3,
+        "complexite_developpement": 3,
+        "disponibilite": 5
+      }
+    },
+    "components": [
+      "auth",
+      "cache_redis"
+    ],
+    "risks": [
+      "low_budget",
+      "rapid_mvp"
+    ]
+  },
+  {
+    "id": "synth_0203",
+    "source_type": "synthetic_augmented",
+    "domain": "Synth_Microservices_en",
+    "language": "en",
+    "fr": [
+      "The platform ingests real-time telemetry streams and webhook events.",
+      "Customers can place orders, track order status, and view purchase history.",
+      "The platform shall process online payments and generate transaction receipts.",
+      "The platform shall support role-based access control for users and admins.",
+      "A back-office interface allows staff to configure business rules."
+    ],
+    "nfr": [
+      "Fine-grained horizontal scaling for high-load search and payment modules.",
+      "Strict security isolation, encryption, and resilient distributed failover are mandatory.",
+      "Multiple independent teams need autonomous deployments and fault isolation per domain."
+    ],
+    "recommended_architecture": "Microservices",
+    "scores": {
+      "Monolithique": {
+        "cout": 3,
+        "performance": 2,
+        "scalabilite": 2,
+        "securite": 4,
+        "maintenabilite": 3,
+        "complexite_developpement": 5,
+        "disponibilite": 1
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 3,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 5,
+        "complexite_developpement": 2,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 3,
+        "performance": 2,
+        "scalabilite": 4,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 3,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "auth",
+      "orders_transactions",
+      "payments",
+      "realtime_events",
+      "admin_panel",
+      "api_gateway",
+      "cache_redis",
+      "async_queue"
+    ],
+    "risks": [
+      "high_concurrency",
+      "strict_security",
+      "distributed_complexity",
+      "missing_team_size"
+    ]
+  },
+  {
+    "id": "excel_0222",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Serverless",
+    "language": "en",
+    "fr": [
+      "The administrator shall have the capability to modify the expected range of sensed data against which the data will be validated.",
+      "The system shall conform to HTML standards and therefore support different web browsers including, but not limited to Internet Explorer, Firefox, Opera and Safari.",
+      "System shall support multiple command-line interface modes such as Fastkramch, Bcturch, Muhturch, and ]madbtanam, offering different functionalities based on user requirements."
+    ],
+    "nfr": [
+      "System shall provide clear directions to summit venues.",
+      "System shall ensure compatibility with various data formats and standards for interoperability.",
+      "User shall/will experience a system capable of supporting the addition of new features without requiring a complete system overhaul.",
+      "Event-driven processing triggered by webhooks, file uploads, or scheduled jobs.",
+      "Zero server management required with automatic cloud elasticity."
+    ],
+    "recommended_architecture": "Serverless",
+    "scores": {
+      "Monolithique": {
+        "cout": 3,
+        "performance": 3,
+        "scalabilite": 2,
+        "securite": 5,
+        "maintenabilite": 5,
+        "complexite_developpement": 4,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 3,
+        "performance": 3,
+        "scalabilite": 4,
+        "securite": 4,
+        "maintenabilite": 5,
+        "complexite_developpement": 3,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 5,
+        "performance": 3,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 3,
+        "complexite_developpement": 3,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "auth",
+      "catalog_search",
+      "admin_panel",
+      "api_gateway"
+    ],
+    "risks": [
+      "low_budget",
+      "cold_start_risk"
+    ]
+  },
+  {
+    "id": "excel_0167",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Microservices",
+    "language": "en",
+    "fr": [
+      "Information on vacancy viewings and applications shall be provided.",
+      "User shall be able to start a game once two users are connected.",
+      "The system shall allow searching by date range for items.",
+      "The website shall provide information about marks scored by candidates in exams."
+    ],
+    "nfr": [
+      "The system shall not lose any orders or customer payments under any circumstances (P2, P3).",
+      "User shall receive a message when network coverage is low.",
+      "Multiple independent teams need autonomous deployments and fault isolation per domain.",
+      "Strict security isolation, encryption, and resilient distributed failover are mandatory."
+    ],
+    "recommended_architecture": "Microservices",
+    "scores": {
+      "Monolithique": {
+        "cout": 3,
+        "performance": 4,
+        "scalabilite": 2,
+        "securite": 3,
+        "maintenabilite": 2,
+        "complexite_developpement": 4,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 3,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 5,
+        "complexite_developpement": 3,
+        "disponibilite": 4
+      },
+      "Serverless": {
+        "cout": 2,
+        "performance": 3,
+        "scalabilite": 5,
+        "securite": 3,
+        "maintenabilite": 2,
+        "complexite_developpement": 3,
+        "disponibilite": 3
+      }
+    },
+    "components": [
+      "auth",
+      "catalog_search",
+      "api_gateway",
+      "cache_redis",
+      "async_queue",
+      "audit_security"
+    ],
+    "risks": [
+      "high_concurrency",
+      "strict_security",
+      "distributed_complexity"
+    ]
+  },
+  {
+    "id": "synth_0232",
+    "source_type": "synthetic_augmented",
+    "domain": "Synth_Monolithique_en",
+    "language": "en",
+    "fr": [
+      "The system shall manage shopping carts, checkout workflows, and invoices.",
+      "Users can pay invoices securely via integrated payment gateways.",
+      "Users can upload, store, and preview PDF documents and media files."
+    ],
+    "nfr": [
+      "Small development team (2-4 developers) with tight budget and fast MVP delivery.",
+      "Moderate load up to 300 concurrent users with simple single-server deployment.",
+      "The application must maintain strong transactional consistency and low operational complexity."
+    ],
+    "recommended_architecture": "Monolithique",
+    "scores": {
+      "Monolithique": {
+        "cout": 5,
+        "performance": 5,
+        "scalabilite": 2,
+        "securite": 4,
+        "maintenabilite": 3,
+        "complexite_developpement": 4,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 1,
+        "performance": 3,
+        "scalabilite": 4,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 1,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 4,
+        "performance": 3,
+        "scalabilite": 3,
+        "securite": 3,
+        "maintenabilite": 3,
+        "complexite_developpement": 3,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "orders_transactions",
+      "payments",
+      "media_storage",
+      "cache_redis"
+    ],
+    "risks": [
+      "low_budget",
+      "rapid_mvp"
+    ]
+  },
+  {
+    "id": "excel_0274",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Monolithique",
+    "language": "en",
+    "fr": [
+      "The system shall sense any music playing, create an audio fingerprint, and compare it against the database.",
+      "A display shall offer delivery boys all system functionality.",
+      "User shall be able to request an exchange for an available item by offering items they already have.",
+      "An email confirmation with original and new details will be dispatched upon confirmation of updates.",
+      "User shall be able to associate an Instance with a Container."
+    ],
+    "nfr": [
+      "System shall rebuild all cached data during every startup for availability.",
+      "User's personal and payment data shall be encrypted during transmission and storage, ensuring confidentiality.",
+      "The system shall be able to handle all of the user requests/usage during business hours.",
+      "Small development team (2-4 developers) with tight budget and fast MVP delivery.",
+      "Response time under 500ms without distributed network overhead."
+    ],
+    "recommended_architecture": "Monolithique",
+    "scores": {
+      "Monolithique": {
+        "cout": 5,
+        "performance": 4,
+        "scalabilite": 2,
+        "securite": 3,
+        "maintenabilite": 4,
+        "complexite_developpement": 5,
+        "disponibilite": 2
+      },
+      "Microservices": {
+        "cout": 1,
+        "performance": 4,
+        "scalabilite": 5,
+        "securite": 3,
+        "maintenabilite": 3,
+        "complexite_developpement": 2,
+        "disponibilite": 4
+      },
+      "Serverless": {
+        "cout": 5,
+        "performance": 3,
+        "scalabilite": 5,
+        "securite": 2,
+        "maintenabilite": 3,
+        "complexite_developpement": 3,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "auth",
+      "notifications",
+      "cache_redis",
+      "audit_security"
+    ],
+    "risks": [
+      "strict_security",
+      "low_budget",
+      "rapid_mvp"
+    ]
+  },
+  {
+    "id": "synth_0002",
+    "source_type": "synthetic_augmented",
+    "domain": "Synth_Microservices_en",
+    "language": "en",
+    "fr": [
+      "The application shall generate usage metrics and KPI summaries.",
+      "The system shall allow users to create an account and log in securely.",
+      "Users receive real-time alerts when important status changes occur.",
+      "Users can pay invoices securely via integrated payment gateways.",
+      "The administrator can manage user accounts, permissions, and system settings.",
+      "Users can upload, store, and preview PDF documents and media files."
+    ],
+    "nfr": [
+      "Multiple independent teams need autonomous deployments and fault isolation per domain.",
+      "Fine-grained horizontal scaling for high-load search and payment modules."
+    ],
+    "recommended_architecture": "Microservices",
+    "scores": {
+      "Monolithique": {
+        "cout": 4,
+        "performance": 3,
+        "scalabilite": 2,
+        "securite": 3,
+        "maintenabilite": 3,
+        "complexite_developpement": 4,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 4,
+        "scalabilite": 4,
+        "securite": 3,
+        "maintenabilite": 5,
+        "complexite_developpement": 3,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 3,
+        "performance": 3,
+        "scalabilite": 4,
+        "securite": 3,
+        "maintenabilite": 3,
+        "complexite_developpement": 2,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "auth",
+      "payments",
+      "analytics_reporting",
+      "notifications",
+      "media_storage",
+      "admin_panel",
+      "async_queue",
+      "audit_security"
+    ],
+    "risks": [
+      "high_concurrency",
+      "strict_security",
+      "distributed_complexity",
+      "missing_team_size"
+    ]
+  },
+  {
+    "id": "excel_0277",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Monolithique",
+    "language": "en",
+    "fr": [
+      "Delivery boys shall acknowledge requests within 3 seconds.",
+      "The system shall define data formats (e.g., ePUB, PDF) for uploading and displaying ebooks.",
+      "The system shall sense any music playing, create an audio fingerprint, and compare it against the database."
+    ],
+    "nfr": [
+      "The system shall be secure and protect user privacy by following data security best practices.",
+      "User shall check data integrity for critical variables for security.",
+      "The system shall be scalable to accommodate a growing user base.",
+      "Response time under 500ms without distributed network overhead.",
+      "Small development team (2-4 developers) with tight budget and fast MVP delivery."
+    ],
+    "recommended_architecture": "Monolithique",
+    "scores": {
+      "Monolithique": {
+        "cout": 5,
+        "performance": 4,
+        "scalabilite": 1,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 5,
+        "disponibilite": 2
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 3,
+        "scalabilite": 5,
+        "securite": 3,
+        "maintenabilite": 3,
+        "complexite_developpement": 2,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 4,
+        "performance": 3,
+        "scalabilite": 3,
+        "securite": 3,
+        "maintenabilite": 2,
+        "complexite_developpement": 2,
+        "disponibilite": 5
+      }
+    },
+    "components": [
+      "media_storage",
+      "cache_redis",
+      "audit_security"
+    ],
+    "risks": [
+      "strict_security",
+      "low_budget",
+      "rapid_mvp"
+    ]
+  },
+  {
+    "id": "excel_0099",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Serverless",
+    "language": "en",
+    "fr": [
+      "The system shall perform automatic plankton segmentation/localization in Plankton Portal.",
+      "A Data Consuming User shall be able to see descriptions for visualizations.",
+      "Users shall specify a timeframe (e.g., one day, one week, one month) for forecasts.",
+      "The TCS shall provide the system functionality necessary to upload a flight route plan and payload plan (if applicable) to the AV via the selected system data link as well as direct ground connection."
+    ],
+    "nfr": [
+      "The software will only be operational when a user is registered.",
+      "The system shall prevent malicious attacks, including denial of service.",
+      "Minimal idle cost while tolerating occasional cold-start latency.",
+      "Bursty, intermittent traffic with automatic scale-to-zero and pay-per-use pricing."
+    ],
+    "recommended_architecture": "Serverless",
+    "scores": {
+      "Monolithique": {
+        "cout": 3,
+        "performance": 5,
+        "scalabilite": 3,
+        "securite": 4,
+        "maintenabilite": 3,
+        "complexite_developpement": 5,
+        "disponibilite": 2
+      },
+      "Microservices": {
+        "cout": 1,
+        "performance": 5,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 2,
+        "disponibilite": 4
+      },
+      "Serverless": {
+        "cout": 4,
+        "performance": 2,
+        "scalabilite": 5,
+        "securite": 5,
+        "maintenabilite": 4,
+        "complexite_developpement": 4,
+        "disponibilite": 5
+      }
+    },
+    "components": [
+      "auth",
+      "payments",
+      "media_storage",
+      "api_gateway",
+      "async_queue"
+    ],
+    "risks": [
+      "low_budget",
+      "cold_start_risk"
+    ]
+  },
+  {
+    "id": "synth_0207",
+    "source_type": "synthetic_augmented",
+    "domain": "Synth_Serverless_en",
+    "language": "en",
+    "fr": [
+      "The application shall archive uploaded files in object storage.",
+      "The administrator can manage user accounts, permissions, and system settings.",
+      "Customers can place orders, track order status, and view purchase history.",
+      "Users can pay invoices securely via integrated payment gateways."
+    ],
+    "nfr": [
+      "Minimal idle cost while tolerating occasional cold-start latency.",
+      "Bursty, intermittent traffic with automatic scale-to-zero and pay-per-use pricing.",
+      "Event-driven processing triggered by webhooks, file uploads, or scheduled jobs.",
+      "All sensitive data and passwords must be encrypted using TLS and strong hashing."
+    ],
+    "recommended_architecture": "Serverless",
+    "scores": {
+      "Monolithique": {
+        "cout": 3,
+        "performance": 5,
+        "scalabilite": 2,
+        "securite": 3,
+        "maintenabilite": 4,
+        "complexite_developpement": 4,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 5,
+        "scalabilite": 5,
+        "securite": 5,
+        "maintenabilite": 4,
+        "complexite_developpement": 3,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 5,
+        "performance": 4,
+        "scalabilite": 5,
+        "securite": 5,
+        "maintenabilite": 4,
+        "complexite_developpement": 5,
+        "disponibilite": 5
+      }
+    },
+    "components": [
+      "orders_transactions",
+      "payments",
+      "media_storage",
+      "admin_panel",
+      "api_gateway",
+      "async_queue",
+      "audit_security"
+    ],
+    "risks": [
+      "strict_security",
+      "low_budget",
+      "cold_start_risk"
+    ]
+  },
+  {
+    "id": "excel_0239",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Microservices",
+    "language": "en",
+    "fr": [
+      "System shall facilitate the interface between police personnel and the courts.",
+      "Users shall search for specific stocks using stock symbols or company names.",
+      "Users shall be able to add an assignment to a list of assignments.",
+      "User shall have the option to select flexible pick-up times for recycling services."
+    ],
+    "nfr": [
+      "System shall offer scalability to accommodate varying project sizes and complexities.",
+      "Only authorized users shall have access to clinical site information.",
+      "Online payment shall be implemented through payment gateways using 128 SSL encryption for security.",
+      "Strict security isolation, encryption, and resilient distributed failover are mandatory.",
+      "Fine-grained horizontal scaling for high-load search and payment modules."
+    ],
+    "recommended_architecture": "Microservices",
+    "scores": {
+      "Monolithique": {
+        "cout": 4,
+        "performance": 3,
+        "scalabilite": 2,
+        "securite": 3,
+        "maintenabilite": 1,
+        "complexite_developpement": 4,
+        "disponibilite": 1
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 3,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 5,
+        "complexite_developpement": 2,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 2,
+        "performance": 4,
+        "scalabilite": 5,
+        "securite": 2,
+        "maintenabilite": 3,
+        "complexite_developpement": 4,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "auth",
+      "catalog_search",
+      "api_gateway",
+      "audit_security"
+    ],
+    "risks": [
+      "high_concurrency",
+      "strict_security",
+      "distributed_complexity"
+    ]
+  },
+  {
+    "id": "excel_0199",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Monolithique",
+    "language": "en",
+    "fr": [
+      "The system shall define what data can be entered, how it should be formatted, and any rules for validating the data.",
+      "The system shall notify all involved participants if any the following information about the meeting is modified.",
+      "User shall be able to add inventory assets, with DA group members or authorized inventory group members adding assets owned by the department."
+    ],
+    "nfr": [
+      "The system shall complete the cloning process within a reasonable timeframe (define reasonable timeframe).",
+      "System shall enforce a minimum set of metadata requirements to ensure consistent metadata quality.",
+      "Adobe Illustrator shall support Apple Silicon (M1 and M2) processors starting from Datylon for Illustrator R46 onwards.",
+      "Response time under 500ms without distributed network overhead.",
+      "The application must maintain strong transactional consistency and low operational complexity."
+    ],
+    "recommended_architecture": "Monolithique",
+    "scores": {
+      "Monolithique": {
+        "cout": 5,
+        "performance": 3,
+        "scalabilite": 2,
+        "securite": 5,
+        "maintenabilite": 4,
+        "complexite_developpement": 5,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 3,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 2,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 3,
+        "performance": 3,
+        "scalabilite": 5,
+        "securite": 3,
+        "maintenabilite": 2,
+        "complexite_developpement": 3,
+        "disponibilite": 3
+      }
+    },
+    "components": [
+      "auth",
+      "notifications"
+    ],
+    "risks": [
+      "low_budget",
+      "rapid_mvp"
+    ]
+  },
+  {
+    "id": "excel_0168",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Serverless",
+    "language": "en",
+    "fr": [
+      "Users can view, update, or delete their own profile.",
+      "System shall be able to respond to API queries with either JSON data or error messages, using appropriate response codes and headers.",
+      "Administrator shall be able to add new books to the library based on user requests, inputting all relevant details.",
+      "The user shall be able to download the catalogue PDF for viewing on their mobile device.",
+      "Jobs will be added to a watchlist for later viewing."
+    ],
+    "nfr": [
+      "The MultiMahjongServer will have a graphical user interface with which the administrator of the server can get log information and change game settings.",
+      "System shall facilitate easy customization of the Web interface graphics/colours for lab administrators.",
+      "System shall ensure secure communication between the user and server by encrypting messages during log-in sessions to protect usernames and passwords.",
+      "Event-driven processing triggered by webhooks, file uploads, or scheduled jobs.",
+      "Minimal idle cost while tolerating occasional cold-start latency."
+    ],
+    "recommended_architecture": "Serverless",
+    "scores": {
+      "Monolithique": {
+        "cout": 3,
+        "performance": 4,
+        "scalabilite": 1,
+        "securite": 4,
+        "maintenabilite": 3,
+        "complexite_developpement": 4,
+        "disponibilite": 2
+      },
+      "Microservices": {
+        "cout": 3,
+        "performance": 5,
+        "scalabilite": 5,
+        "securite": 3,
+        "maintenabilite": 5,
+        "complexite_developpement": 3,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 4,
+        "performance": 2,
+        "scalabilite": 5,
+        "securite": 5,
+        "maintenabilite": 4,
+        "complexite_developpement": 4,
+        "disponibilite": 3
+      }
+    },
+    "components": [
+      "auth",
+      "catalog_search",
+      "notifications",
+      "media_storage",
+      "admin_panel",
+      "api_gateway",
+      "audit_security"
+    ],
+    "risks": [
+      "strict_security",
+      "low_budget",
+      "cold_start_risk",
+      "missing_budget"
+    ]
+  },
+  {
+    "id": "synth_0197",
+    "source_type": "synthetic_augmented",
+    "domain": "Synth_Microservices_fr",
+    "language": "fr",
+    "fr": [
+      "L'utilisateur peut créer un compte et s'authentifier par email et mot de passe.",
+      "Le système propose un moteur de recherche multicritères sur les produits et services.",
+      "Le système envoie des notifications automatiques par email et SMS lors des événements clés.",
+      "L'application traite des flux d'événements IoT ou webhooks en temps réel.",
+      "L'utilisateur peut régler ses factures et télécharger ses reçus de paiement.",
+      "Le système archive des pièces jointes volumineuses dans un espace de stockage dédié."
+    ],
+    "nfr": [
+      "Scalabilité horizontale granulaire sur les modules critiques de paiement et recherche.",
+      "Isolation stricte des données sensibles, chiffrement fort et tolérance aux pannes par domaine.",
+      "Plusieurs équipes indépendantes doivent déployer chaque module métier séparément sans interruption.",
+      "Toutes les données sensibles et mots de passe doivent être chiffrés (HTTPS/TLS, JWT)."
+    ],
+    "recommended_architecture": "Microservices",
+    "scores": {
+      "Monolithique": {
+        "cout": 5,
+        "performance": 3,
+        "scalabilite": 2,
+        "securite": 2,
+        "maintenabilite": 3,
+        "complexite_developpement": 4,
+        "disponibilite": 2
+      },
+      "Microservices": {
+        "cout": 1,
+        "performance": 4,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 1,
+        "disponibilite": 4
+      },
+      "Serverless": {
+        "cout": 4,
+        "performance": 2,
+        "scalabilite": 4,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 3,
+        "disponibilite": 3
+      }
+    },
+    "components": [
+      "auth",
+      "catalog_search",
+      "payments",
+      "notifications",
+      "realtime_events",
+      "media_storage",
+      "api_gateway",
+      "audit_security"
+    ],
+    "risks": [
+      "high_concurrency",
+      "strict_security",
+      "distributed_complexity",
+      "missing_budget"
+    ]
+  },
+  {
+    "id": "excel_0086",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Microservices",
+    "language": "en",
+    "fr": [
+      "Faculties shall be able to upload lectures to the site for students to access.",
+      "User shall be able to log in and log out to the system to verify authorization for system usage.",
+      "User shall save the dividend released by each company for client information.",
+      "System shall change the resolution of the video and display it accordingly."
+    ],
+    "nfr": [
+      "The product shall operate in offline mode whenever internet connection is unavailable.",
+      "System shall offer customizable configuration options to meet diverse user needs and preferences.",
+      "All data shall be encrypted to prevent theft during server breaches or attacks.",
+      "The platform must support 10,000+ concurrent users with 99.99% high availability.",
+      "Fine-grained horizontal scaling for high-load search and payment modules."
+    ],
+    "recommended_architecture": "Microservices",
+    "scores": {
+      "Monolithique": {
+        "cout": 4,
+        "performance": 3,
+        "scalabilite": 2,
+        "securite": 2,
+        "maintenabilite": 2,
+        "complexite_developpement": 5,
+        "disponibilite": 2
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 3,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 5,
+        "complexite_developpement": 2,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 3,
+        "performance": 2,
+        "scalabilite": 5,
+        "securite": 2,
+        "maintenabilite": 3,
+        "complexite_developpement": 3,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "auth",
+      "media_storage",
+      "api_gateway",
+      "cache_redis",
+      "async_queue",
+      "audit_security"
+    ],
+    "risks": [
+      "high_concurrency",
+      "strict_security",
+      "distributed_complexity"
+    ]
+  },
+  {
+    "id": "synth_0212",
+    "source_type": "synthetic_augmented",
+    "domain": "Synth_Microservices_fr",
+    "language": "fr",
+    "fr": [
+      "Le système propose un moteur de recherche multicritères sur les produits et services.",
+      "Le système doit gérer l'authentification sécurisée et la réinitialisation de mot de passe.",
+      "Le système déclenche des traitements asynchrones dès la réception d'un événement.",
+      "Les utilisateurs reçoivent des alertes en cas de mise à jour de leur dossier.",
+      "Le système intègre le paiement en ligne par carte bancaire avec confirmation.",
+      "Les utilisateurs peuvent importer, stocker et prévisualiser des documents PDF et images."
+    ],
+    "nfr": [
+      "Scalabilité horizontale granulaire sur les modules critiques de paiement et recherche.",
+      "Plusieurs équipes indépendantes doivent déployer chaque module métier séparément sans interruption."
+    ],
+    "recommended_architecture": "Microservices",
+    "scores": {
+      "Monolithique": {
+        "cout": 4,
+        "performance": 4,
+        "scalabilite": 2,
+        "securite": 3,
+        "maintenabilite": 2,
+        "complexite_developpement": 3,
+        "disponibilite": 2
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 4,
+        "scalabilite": 4,
+        "securite": 5,
+        "maintenabilite": 5,
+        "complexite_developpement": 2,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 2,
+        "performance": 3,
+        "scalabilite": 4,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 2,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "auth",
+      "catalog_search",
+      "payments",
+      "notifications",
+      "realtime_events",
+      "media_storage",
+      "api_gateway",
+      "cache_redis",
+      "async_queue",
+      "audit_security"
+    ],
+    "risks": [
+      "high_concurrency",
+      "strict_security",
+      "distributed_complexity"
+    ]
+  },
+  {
+    "id": "synth_0190",
+    "source_type": "synthetic_augmented",
+    "domain": "Synth_Monolithique_fr",
+    "language": "fr",
+    "fr": [
+      "Les utilisateurs peuvent importer, stocker et prévisualiser des documents PDF et images.",
+      "L'application gère le panier, la validation de commande et la facturation."
+    ],
+    "nfr": [
+      "Trafic modéré jusqu'à 300 utilisateurs simultanés avec déploiement simple sur serveur unique.",
+      "Budget limité et équipe réduite de 2 à 4 développeurs avec mise en production rapide (MVP).",
+      "L'application doit être facile à maintenir avec un code unifié et des transactions ACID simples."
+    ],
+    "recommended_architecture": "Monolithique",
+    "scores": {
+      "Monolithique": {
+        "cout": 4,
+        "performance": 4,
+        "scalabilite": 2,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 4,
+        "disponibilite": 4
+      },
+      "Microservices": {
+        "cout": 1,
+        "performance": 4,
+        "scalabilite": 5,
+        "securite": 3,
+        "maintenabilite": 3,
+        "complexite_developpement": 2,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 5,
+        "performance": 3,
+        "scalabilite": 4,
+        "securite": 4,
+        "maintenabilite": 2,
+        "complexite_developpement": 2,
+        "disponibilite": 3
+      }
+    },
+    "components": [
+      "orders_transactions",
+      "media_storage",
+      "cache_redis"
+    ],
+    "risks": [
+      "low_budget",
+      "rapid_mvp"
+    ]
+  },
+  {
+    "id": "excel_0026",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Microservices",
+    "language": "en",
+    "fr": [
+      "The system shall detect flood areas, damage, shelters, blocked roads in satellite images.",
+      "Administrator shall be able to handle complaints regarding content by providing solutions or forwarding the issue to the related department and communicating the solution to the user.",
+      "User shall have access to a log of previously visited websites.",
+      "System shall check whether the account exists or not.",
+      "User shall be able to initiate user password verification."
+    ],
+    "nfr": [
+      "System shall ensure 24/7 availability of the interface and maximal security of the network.",
+      "Software tools and pre-built applications that do not have source code available shall come with a complete diagnostic package and customer support.",
+      "Strict security isolation, encryption, and resilient distributed failover are mandatory.",
+      "Multiple independent teams need autonomous deployments and fault isolation per domain."
+    ],
+    "recommended_architecture": "Microservices",
+    "scores": {
+      "Monolithique": {
+        "cout": 4,
+        "performance": 3,
+        "scalabilite": 1,
+        "securite": 4,
+        "maintenabilite": 2,
+        "complexite_developpement": 3,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 3,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 5,
+        "complexite_developpement": 3,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 2,
+        "performance": 2,
+        "scalabilite": 4,
+        "securite": 4,
+        "maintenabilite": 3,
+        "complexite_developpement": 3,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "auth",
+      "media_storage",
+      "admin_panel",
+      "api_gateway",
+      "cache_redis",
+      "async_queue",
+      "audit_security"
+    ],
+    "risks": [
+      "high_concurrency",
+      "strict_security",
+      "distributed_complexity"
+    ]
+  },
+  {
+    "id": "excel_0019",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Monolithique",
+    "language": "en",
+    "fr": [
+      "HPIMS shall allow users to update any patient information as necessary.",
+      "Notifications about important updates and events shall be sent to users through the system.",
+      "User shall install the Neurohub node onto a virgin Ubuntu operating system using a script.",
+      "The system shall display a launcher to the Twitter-app version 3.1.10 on the main menu."
+    ],
+    "nfr": [
+      "Performance requirements The capability of the computer depends on the performance of the software. The software can take any number of inputs provided the database size is larger enough. This would depend on the available memory space.",
+      "System shall handle over one thousand simultaneous user requests.",
+      "The application must maintain strong transactional consistency and low operational complexity.",
+      "Small development team (2-4 developers) with tight budget and fast MVP delivery."
+    ],
+    "recommended_architecture": "Monolithique",
+    "scores": {
+      "Monolithique": {
+        "cout": 4,
+        "performance": 4,
+        "scalabilite": 2,
+        "securite": 3,
+        "maintenabilite": 3,
+        "complexite_developpement": 5,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 3,
+        "scalabilite": 4,
+        "securite": 3,
+        "maintenabilite": 4,
+        "complexite_developpement": 1,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 3,
+        "performance": 2,
+        "scalabilite": 4,
+        "securite": 3,
+        "maintenabilite": 3,
+        "complexite_developpement": 3,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "auth",
+      "notifications",
+      "realtime_events",
+      "cache_redis"
+    ],
+    "risks": [
+      "low_budget",
+      "rapid_mvp"
+    ]
+  },
+  {
+    "id": "excel_0133",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Monolithique",
+    "language": "en",
+    "fr": [
+      "The system shall allow the user to change following personal contact information:",
+      "The system shall guide users through the process of creating and publishing a form.",
+      "Superuser shall update recycling center information to provide the latest details.",
+      "User shall be responsible for creating advertisements for the site.",
+      "The system shall accept the product ID and quantity of the newly arrived product as input."
+    ],
+    "nfr": [
+      "The system shall have a simple yet high-quality user interface.",
+      "Card verification time must not exceed 0.8 seconds under normal server workload and 1 second under peak workload.",
+      "The system hardware shall be able to receive fixes and patches over an internet connection.",
+      "Small development team (2-4 developers) with tight budget and fast MVP delivery.",
+      "The application must maintain strong transactional consistency and low operational complexity."
+    ],
+    "recommended_architecture": "Monolithique",
+    "scores": {
+      "Monolithique": {
+        "cout": 4,
+        "performance": 4,
+        "scalabilite": 2,
+        "securite": 5,
+        "maintenabilite": 5,
+        "complexite_developpement": 4,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 3,
+        "scalabilite": 4,
+        "securite": 3,
+        "maintenabilite": 3,
+        "complexite_developpement": 2,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 3,
+        "performance": 3,
+        "scalabilite": 3,
+        "securite": 3,
+        "maintenabilite": 3,
+        "complexite_developpement": 3,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "auth",
+      "catalog_search",
+      "cache_redis"
+    ],
+    "risks": [
+      "low_budget",
+      "rapid_mvp"
+    ]
+  },
+  {
+    "id": "excel_0106",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Monolithique",
+    "language": "en",
+    "fr": [
+      "Admin shall have the authority to cancel any bus route or make it unavailable for any reason.",
+      "System shall log transaction IDs securely and update log files accordingly.",
+      "User shall be able to create user credentials by entering first name, last name, address, email, and password, and upon successful creation, be redirected to the dashboard with a confirmation message.",
+      "The TCS shall provide the capability to override validation faults after the fault is acknowledged by the\noperator."
+    ],
+    "nfr": [
+      "The website shall support screen reader software for disabled users and comply with 508 standards.",
+      "The system shall track user data preview statistics.",
+      "Small development team (2-4 developers) with tight budget and fast MVP delivery.",
+      "Moderate load up to 300 concurrent users with simple single-server deployment."
+    ],
+    "recommended_architecture": "Monolithique",
+    "scores": {
+      "Monolithique": {
+        "cout": 5,
+        "performance": 4,
+        "scalabilite": 2,
+        "securite": 3,
+        "maintenabilite": 4,
+        "complexite_developpement": 4,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 4,
+        "scalabilite": 5,
+        "securite": 2,
+        "maintenabilite": 4,
+        "complexite_developpement": 3,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 4,
+        "performance": 3,
+        "scalabilite": 5,
+        "securite": 2,
+        "maintenabilite": 3,
+        "complexite_developpement": 3,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "auth",
+      "orders_transactions",
+      "analytics_reporting",
+      "notifications",
+      "media_storage",
+      "admin_panel",
+      "cache_redis"
+    ],
+    "risks": [
+      "low_budget",
+      "rapid_mvp"
+    ]
+  },
+  {
+    "id": "synth_0272",
+    "source_type": "synthetic_augmented",
+    "domain": "Synth_Microservices_en",
+    "language": "en",
+    "fr": [
+      "The platform ingests real-time telemetry streams and webhook events.",
+      "Users can pay invoices securely via integrated payment gateways.",
+      "Administrators can view analytics dashboards and export monthly reports.",
+      "The application shall archive uploaded files in object storage."
+    ],
+    "nfr": [
+      "Fine-grained horizontal scaling for high-load search and payment modules.",
+      "Strict security isolation, encryption, and resilient distributed failover are mandatory.",
+      "All sensitive data and passwords must be encrypted using TLS and strong hashing."
+    ],
+    "recommended_architecture": "Microservices",
+    "scores": {
+      "Monolithique": {
+        "cout": 5,
+        "performance": 2,
+        "scalabilite": 2,
+        "securite": 4,
+        "maintenabilite": 2,
+        "complexite_developpement": 4,
+        "disponibilite": 2
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 4,
+        "scalabilite": 5,
+        "securite": 3,
+        "maintenabilite": 5,
+        "complexite_developpement": 3,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 3,
+        "performance": 4,
+        "scalabilite": 5,
+        "securite": 3,
+        "maintenabilite": 4,
+        "complexite_developpement": 2,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "payments",
+      "analytics_reporting",
+      "realtime_events",
+      "media_storage",
+      "cache_redis",
+      "async_queue",
+      "audit_security"
+    ],
+    "risks": [
+      "high_concurrency",
+      "strict_security",
+      "distributed_complexity"
+    ]
+  },
+  {
+    "id": "excel_0160",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Monolithique",
+    "language": "en",
+    "fr": [
+      "Users shall search for specific stocks using stock symbols or company names.",
+      "User shall have a training landing page with an intro section and a list of all training offerings, to easily shop for training.",
+      "Users shall be able to flag inappropriate content.",
+      "Restaurant shall be able to receive orders from customers."
+    ],
+    "nfr": [
+      "The system shall deliver data from its originator to its destination with an acceptable residual error rate to ensure non-corruption of transferred data.",
+      "The product must work with most database management systems (DBMS) on the market whether the DBMS is colocated with the product on the same machine or is located on a different machine on the computer network.",
+      "All error messages produced by the System must be meaningful, so that they can be appropriately acted upon by the users who are likely to see them.",
+      "Moderate load up to 300 concurrent users with simple single-server deployment.",
+      "Response time under 500ms without distributed network overhead."
+    ],
+    "recommended_architecture": "Monolithique",
+    "scores": {
+      "Monolithique": {
+        "cout": 5,
+        "performance": 4,
+        "scalabilite": 2,
+        "securite": 3,
+        "maintenabilite": 4,
+        "complexite_developpement": 5,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 3,
+        "scalabilite": 5,
+        "securite": 3,
+        "maintenabilite": 4,
+        "complexite_developpement": 3,
+        "disponibilite": 4
+      },
+      "Serverless": {
+        "cout": 5,
+        "performance": 3,
+        "scalabilite": 4,
+        "securite": 3,
+        "maintenabilite": 3,
+        "complexite_developpement": 3,
+        "disponibilite": 3
+      }
+    },
+    "components": [
+      "auth",
+      "catalog_search",
+      "orders_transactions",
+      "cache_redis"
+    ],
+    "risks": [
+      "low_budget",
+      "rapid_mvp"
+    ]
+  },
+  {
+    "id": "excel_0192",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Serverless",
+    "language": "en",
+    "fr": [
+      "User shall benefit from automatic language detection, streamlining the translation process and enhancing user convenience in multilingual environments.",
+      "User shall log in using a username and password, with successful authentication redirecting to the respective home page.",
+      "The system shall handle complex projects and large files without lag or slowdown.",
+      "Upon successful login, the system shall create a secure session for the user."
+    ],
+    "nfr": [
+      "User shall view pictures related to each product in the product details for better understanding.",
+      "The system shall be secure and protect user privacy by following data security best practices.",
+      "Zero server management required with automatic cloud elasticity.",
+      "Bursty, intermittent traffic with automatic scale-to-zero and pay-per-use pricing."
+    ],
+    "recommended_architecture": "Serverless",
+    "scores": {
+      "Monolithique": {
+        "cout": 3,
+        "performance": 4,
+        "scalabilite": 3,
+        "securite": 4,
+        "maintenabilite": 3,
+        "complexite_developpement": 3,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 3,
+        "performance": 4,
+        "scalabilite": 5,
+        "securite": 3,
+        "maintenabilite": 3,
+        "complexite_developpement": 2,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 5,
+        "performance": 3,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 4,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "auth",
+      "realtime_events",
+      "media_storage",
+      "api_gateway",
+      "audit_security"
+    ],
+    "risks": [
+      "strict_security",
+      "low_budget",
+      "cold_start_risk"
+    ]
+  },
+  {
+    "id": "excel_0105",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Serverless",
+    "language": "en",
+    "fr": [
+      "The admin can create, read, update, and delete realtors.",
+      "System shall facilitate linking datasets with associated project DMPs to demonstrate compliance with data management requirements.",
+      "System shall be able to locate the user through a geolocation feature.",
+      "The system shall allow associating names, subjects, and rights information with objects."
+    ],
+    "nfr": [
+      "The system shall allow users to report Snapchatters for irrelevant, inappropriate content, misbehavior, or anything uncomfortable and shall take strict action against reported individuals, posts, or spam.",
+      "Online payment shall be implemented through payment gateways using 128 SSL encryption for security.",
+      "Event-driven processing triggered by webhooks, file uploads, or scheduled jobs.",
+      "Bursty, intermittent traffic with automatic scale-to-zero and pay-per-use pricing."
+    ],
+    "recommended_architecture": "Serverless",
+    "scores": {
+      "Monolithique": {
+        "cout": 3,
+        "performance": 5,
+        "scalabilite": 3,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 4,
+        "disponibilite": 4
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 4,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 5,
+        "complexite_developpement": 3,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 4,
+        "performance": 2,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 4,
+        "disponibilite": 5
+      }
+    },
+    "components": [
+      "auth",
+      "admin_panel",
+      "api_gateway",
+      "async_queue",
+      "audit_security"
+    ],
+    "risks": [
+      "strict_security",
+      "low_budget",
+      "cold_start_risk"
+    ]
+  },
+  {
+    "id": "excel_0250",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Monolithique",
+    "language": "en",
+    "fr": [
+      "The user shall be able to view their Class Schedule and Holidays Schedule in the main screen of this module.",
+      "Restaurants shall receive notifications once orders are delivered.",
+      "The supermarket staff shall add new items to the inventory."
+    ],
+    "nfr": [
+      "System shall enable persistent web links between articles and underlying datasets for robust research referencing.",
+      "The system shall secure itself by limiting access to authorized users and requiring password protection.",
+      "Only the administrator shall have the authority to make changes to the database, including addition, updating, and deletion of data.",
+      "Moderate load up to 300 concurrent users with simple single-server deployment.",
+      "Response time under 500ms without distributed network overhead."
+    ],
+    "recommended_architecture": "Monolithique",
+    "scores": {
+      "Monolithique": {
+        "cout": 5,
+        "performance": 4,
+        "scalabilite": 3,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 5,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 2,
+        "scalabilite": 4,
+        "securite": 4,
+        "maintenabilite": 3,
+        "complexite_developpement": 3,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 4,
+        "performance": 4,
+        "scalabilite": 4,
+        "securite": 4,
+        "maintenabilite": 3,
+        "complexite_developpement": 3,
+        "disponibilite": 3
+      }
+    },
+    "components": [
+      "auth",
+      "orders_transactions",
+      "notifications",
+      "cache_redis",
+      "audit_security"
+    ],
+    "risks": [
+      "strict_security",
+      "low_budget",
+      "rapid_mvp"
+    ]
+  },
+  {
+    "id": "excel_0261",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Serverless",
+    "language": "en",
+    "fr": [
+      "The BE system shall be able to detect and report interruptions of data delivery from the Correlator to M&C.",
+      "A customer shall be able to add a wildcard special dietary requirement to an  order in the case that their requirement is not represented by the system.",
+      "System shall add the blocked user to the user's blocked list in the database.",
+      "User shall be able to like a certain news item."
+    ],
+    "nfr": [
+      "Passwords can include digits, hyphens, and underscores.",
+      "System shall be highly available and reliable with minimal downtime.",
+      "Bursty, intermittent traffic with automatic scale-to-zero and pay-per-use pricing.",
+      "Minimal idle cost while tolerating occasional cold-start latency."
+    ],
+    "recommended_architecture": "Serverless",
+    "scores": {
+      "Monolithique": {
+        "cout": 3,
+        "performance": 3,
+        "scalabilite": 2,
+        "securite": 4,
+        "maintenabilite": 3,
+        "complexite_developpement": 4,
+        "disponibilite": 4
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 5,
+        "scalabilite": 5,
+        "securite": 5,
+        "maintenabilite": 4,
+        "complexite_developpement": 3,
+        "disponibilite": 4
+      },
+      "Serverless": {
+        "cout": 4,
+        "performance": 2,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 3,
+        "complexite_developpement": 3,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "auth",
+      "catalog_search",
+      "orders_transactions",
+      "payments",
+      "analytics_reporting",
+      "async_queue",
+      "audit_security"
+    ],
+    "risks": [
+      "strict_security",
+      "low_budget",
+      "cold_start_risk"
+    ]
+  },
+  {
+    "id": "excel_0062",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Microservices",
+    "language": "en",
+    "fr": [
+      "The THEMAS system shall control the heating and cooling units that are defined as part of the THEMAS system.",
+      "The system shall allow inspection staff to create inspections.",
+      "System shall verify user eligibility to access functions based on permission. (Level 1)",
+      "User shall receive an error message if the software is running out of validation and will be prevented from using extra features.",
+      "User shall have an introductory conversation with ALFRED to learn about its functionalities."
+    ],
+    "nfr": [
+      "The system shall provide self-descriptive navigation, allowing users to understand their location, history, and future options within the application.",
+      "The system shall ensure video reliability through replication and geographical distribution of video files.",
+      "Premium Users shall be permitted to make up to 66 calls per day.",
+      "The platform must support 10,000+ concurrent users with 99.99% high availability.",
+      "Multiple independent teams need autonomous deployments and fault isolation per domain."
+    ],
+    "recommended_architecture": "Microservices",
+    "scores": {
+      "Monolithique": {
+        "cout": 4,
+        "performance": 4,
+        "scalabilite": 2,
+        "securite": 3,
+        "maintenabilite": 2,
+        "complexite_developpement": 4,
+        "disponibilite": 1
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 4,
+        "scalabilite": 4,
+        "securite": 4,
+        "maintenabilite": 5,
+        "complexite_developpement": 3,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 4,
+        "performance": 4,
+        "scalabilite": 5,
+        "securite": 3,
+        "maintenabilite": 3,
+        "complexite_developpement": 4,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "auth",
+      "notifications",
+      "realtime_events",
+      "api_gateway",
+      "cache_redis",
+      "async_queue",
+      "audit_security"
+    ],
+    "risks": [
+      "high_concurrency",
+      "strict_security",
+      "distributed_complexity"
+    ]
+  },
+  {
+    "id": "excel_0059",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Microservices",
+    "language": "en",
+    "fr": [
+      "Login and profile updates, including password reminders, shall be provided.",
+      "System shall provide a shopping cart during online purchase.",
+      "The system shall be able to output the temperature status when the measured temperature (T) is within the acceptable range defined by the lower limit (LO) and upper limit (UO).",
+      "The system shall display the list of people the user follows on the dashboard."
+    ],
+    "nfr": [
+      "System shall respond in less than 2 seconds.",
+      "The system shall be able to scale to accommodate an increasing number of users and forms.",
+      "Any element of the system will take no longer than 10-seconds to restart.",
+      "The platform must support 10,000+ concurrent users with 99.99% high availability.",
+      "Multiple independent teams need autonomous deployments and fault isolation per domain."
+    ],
+    "recommended_architecture": "Microservices",
+    "scores": {
+      "Monolithique": {
+        "cout": 4,
+        "performance": 3,
+        "scalabilite": 2,
+        "securite": 2,
+        "maintenabilite": 2,
+        "complexite_developpement": 4,
+        "disponibilite": 1
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 5,
+        "scalabilite": 4,
+        "securite": 4,
+        "maintenabilite": 5,
+        "complexite_developpement": 2,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 4,
+        "performance": 3,
+        "scalabilite": 3,
+        "securite": 3,
+        "maintenabilite": 3,
+        "complexite_developpement": 4,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "auth",
+      "catalog_search",
+      "orders_transactions",
+      "analytics_reporting",
+      "media_storage",
+      "api_gateway",
+      "cache_redis",
+      "async_queue",
+      "audit_security"
+    ],
+    "risks": [
+      "high_concurrency",
+      "strict_security",
+      "distributed_complexity"
+    ]
+  },
+  {
+    "id": "excel_0084",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Serverless",
+    "language": "en",
+    "fr": [
+      "The TCS shall allow the operator to enter as well as review mission plan parameters, including AV flight parameters, payload control parameters, data link control parameters, AV VCR control parameters (if\napplicable to the selected AV), and AV loiter patterns. [SSS068]",
+      "In Patient Registration Form shall capture necessary information for registering patients.",
+      "A surface app page shall offer customers all system functionality."
+    ],
+    "nfr": [
+      "The system shall be able to exchange data with the MultiMahjongServer without encryption as the data is considered non-sensitive and poses no risk to system integrity.",
+      "Only valid data shall be entered into the system. No invalid data shall be entered into the system.",
+      "Bursty, intermittent traffic with automatic scale-to-zero and pay-per-use pricing.",
+      "Zero server management required with automatic cloud elasticity."
+    ],
+    "recommended_architecture": "Serverless",
+    "scores": {
+      "Monolithique": {
+        "cout": 3,
+        "performance": 5,
+        "scalabilite": 1,
+        "securite": 5,
+        "maintenabilite": 4,
+        "complexite_developpement": 5,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 4,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 5,
+        "complexite_developpement": 3,
+        "disponibilite": 4
+      },
+      "Serverless": {
+        "cout": 5,
+        "performance": 2,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 4,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "payments",
+      "api_gateway",
+      "async_queue",
+      "audit_security"
+    ],
+    "risks": [
+      "strict_security",
+      "low_budget",
+      "cold_start_risk"
+    ]
+  },
+  {
+    "id": "excel_0038",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Microservices",
+    "language": "en",
+    "fr": [
+      "The user shall be able to edit the details of the exam by tapping on \"Edit Schedule\".",
+      "The Tasks window shall display all current and upcoming tasks to the user.",
+      "The system shall allow inspection staff to conduct inspections to validate customer compliance with codes and regulations.",
+      "System shall provide stats in numbers and progress bars to display the user's achievements."
+    ],
+    "nfr": [
+      "System shall be able to efficiently write client-side data to the disk and retrieve database data on the server side, with a target time of approximately 0.5 seconds for each operation.",
+      "The system shall only be available for the specified college.",
+      "Fine-grained horizontal scaling for high-load search and payment modules.",
+      "The platform must support 10,000+ concurrent users with 99.99% high availability."
+    ],
+    "recommended_architecture": "Microservices",
+    "scores": {
+      "Monolithique": {
+        "cout": 5,
+        "performance": 3,
+        "scalabilite": 2,
+        "securite": 3,
+        "maintenabilite": 2,
+        "complexite_developpement": 4,
+        "disponibilite": 2
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 4,
+        "scalabilite": 4,
+        "securite": 5,
+        "maintenabilite": 4,
+        "complexite_developpement": 2,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 3,
+        "performance": 3,
+        "scalabilite": 4,
+        "securite": 3,
+        "maintenabilite": 3,
+        "complexite_developpement": 3,
+        "disponibilite": 5
+      }
+    },
+    "components": [
+      "auth",
+      "api_gateway",
+      "cache_redis",
+      "audit_security"
+    ],
+    "risks": [
+      "high_concurrency",
+      "strict_security",
+      "distributed_complexity",
+      "missing_budget"
+    ]
+  },
+  {
+    "id": "excel_0262",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Monolithique",
+    "language": "en",
+    "fr": [
+      "There shall be a setting to allow new ideas to be added to the top of the list.",
+      "User shall receive automatic updates for downloaded language packs to ensure access to the latest translations and language improvements.",
+      "Administrators shall be able to remove edges from paths used in the route planner.",
+      "Developer shall prevent duplicate transactions from being published and address the time gap between validation and publishing decision.",
+      "System shall encrypt sensitive data to prevent unauthorized access."
+    ],
+    "nfr": [
+      "User shall experience high efficiency while using the software, with tasks performed simultaneously across different modules.",
+      "Users' inputs shall be validated to ensure data integrity and system security.",
+      "User shall/will access the system using a login/user-id and password managed securely.",
+      "Response time under 500ms without distributed network overhead.",
+      "Small development team (2-4 developers) with tight budget and fast MVP delivery."
+    ],
+    "recommended_architecture": "Monolithique",
+    "scores": {
+      "Monolithique": {
+        "cout": 5,
+        "performance": 4,
+        "scalabilite": 3,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 4,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 1,
+        "performance": 2,
+        "scalabilite": 5,
+        "securite": 3,
+        "maintenabilite": 4,
+        "complexite_developpement": 2,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 4,
+        "performance": 2,
+        "scalabilite": 3,
+        "securite": 3,
+        "maintenabilite": 3,
+        "complexite_developpement": 3,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "auth",
+      "catalog_search",
+      "orders_transactions",
+      "realtime_events",
+      "admin_panel",
+      "cache_redis",
+      "audit_security"
+    ],
+    "risks": [
+      "strict_security",
+      "low_budget",
+      "rapid_mvp"
+    ]
+  },
+  {
+    "id": "excel_0006",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Serverless",
+    "language": "en",
+    "fr": [
+      "System shall allow the administrator to register members by manually inputting their information into the system.",
+      "System shall define accepted data formats for deposit.",
+      "System shall add the blocked user to the user's blocked list in the database."
+    ],
+    "nfr": [
+      "System shall generate persistent URLs for datasets to ensure easy future access.",
+      "System shall validate email address existence.",
+      "Zero server management required with automatic cloud elasticity.",
+      "Event-driven processing triggered by webhooks, file uploads, or scheduled jobs."
+    ],
+    "recommended_architecture": "Serverless",
+    "scores": {
+      "Monolithique": {
+        "cout": 3,
+        "performance": 5,
+        "scalabilite": 3,
+        "securite": 4,
+        "maintenabilite": 5,
+        "complexite_developpement": 5,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 4,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 3,
+        "complexite_developpement": 2,
+        "disponibilite": 4
+      },
+      "Serverless": {
+        "cout": 4,
+        "performance": 4,
+        "scalabilite": 5,
+        "securite": 3,
+        "maintenabilite": 4,
+        "complexite_developpement": 4,
+        "disponibilite": 3
+      }
+    },
+    "components": [
+      "auth",
+      "catalog_search",
+      "admin_panel",
+      "api_gateway",
+      "async_queue"
+    ],
+    "risks": [
+      "low_budget",
+      "cold_start_risk",
+      "missing_budget"
+    ]
+  },
+  {
+    "id": "synth_0059",
+    "source_type": "synthetic_augmented",
+    "domain": "Synth_Microservices_fr",
+    "language": "fr",
+    "fr": [
+      "Le back-office permet de configurer les règles métier et consulter les journaux.",
+      "Le système génère des indicateurs de performance et des bilans mensuels.",
+      "Les utilisateurs peuvent rechercher et filtrer les articles du catalogue par catégorie.",
+      "Les utilisateurs reçoivent des alertes en cas de mise à jour de leur dossier."
+    ],
+    "nfr": [
+      "Plusieurs équipes indépendantes doivent déployer chaque module métier séparément sans interruption.",
+      "Scalabilité horizontale granulaire sur les modules critiques de paiement et recherche.",
+      "Toutes les données sensibles et mots de passe doivent être chiffrés (HTTPS/TLS, JWT)."
+    ],
+    "recommended_architecture": "Microservices",
+    "scores": {
+      "Monolithique": {
+        "cout": 3,
+        "performance": 3,
+        "scalabilite": 2,
+        "securite": 2,
+        "maintenabilite": 3,
+        "complexite_developpement": 4,
+        "disponibilite": 1
+      },
+      "Microservices": {
+        "cout": 1,
+        "performance": 4,
+        "scalabilite": 5,
+        "securite": 3,
+        "maintenabilite": 5,
+        "complexite_developpement": 3,
+        "disponibilite": 4
+      },
+      "Serverless": {
+        "cout": 3,
+        "performance": 3,
+        "scalabilite": 4,
+        "securite": 3,
+        "maintenabilite": 2,
+        "complexite_developpement": 3,
+        "disponibilite": 5
+      }
+    },
+    "components": [
+      "catalog_search",
+      "analytics_reporting",
+      "notifications",
+      "admin_panel",
+      "api_gateway",
+      "audit_security"
+    ],
+    "risks": [
+      "high_concurrency",
+      "strict_security",
+      "distributed_complexity"
+    ]
+  },
+  {
+    "id": "synth_0011",
+    "source_type": "synthetic_augmented",
+    "domain": "Synth_Microservices_en",
+    "language": "en",
+    "fr": [
+      "The administrator can manage user accounts, permissions, and system settings.",
+      "The system shall trigger event-driven workflows upon incoming messages.",
+      "The system shall send automated email and push notifications to users.",
+      "The application shall generate usage metrics and KPI summaries.",
+      "Customers can place orders, track order status, and view purchase history.",
+      "The system shall allow users to create an account and log in securely."
+    ],
+    "nfr": [
+      "Fine-grained horizontal scaling for high-load search and payment modules.",
+      "Multiple independent teams need autonomous deployments and fault isolation per domain.",
+      "Strict security isolation, encryption, and resilient distributed failover are mandatory.",
+      "The platform must support 10,000+ concurrent users with 99.99% high availability.",
+      "All sensitive data and passwords must be encrypted using TLS and strong hashing."
+    ],
+    "recommended_architecture": "Microservices",
+    "scores": {
+      "Monolithique": {
+        "cout": 5,
+        "performance": 3,
+        "scalabilite": 2,
+        "securite": 2,
+        "maintenabilite": 2,
+        "complexite_developpement": 4,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 4,
+        "scalabilite": 5,
+        "securite": 5,
+        "maintenabilite": 5,
+        "complexite_developpement": 1,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 2,
+        "performance": 3,
+        "scalabilite": 5,
+        "securite": 3,
+        "maintenabilite": 3,
+        "complexite_developpement": 2,
+        "disponibilite": 3
+      }
+    },
+    "components": [
+      "auth",
+      "orders_transactions",
+      "analytics_reporting",
+      "notifications",
+      "realtime_events",
+      "admin_panel",
+      "api_gateway",
+      "cache_redis",
+      "async_queue",
+      "audit_security"
+    ],
+    "risks": [
+      "high_concurrency",
+      "strict_security",
+      "distributed_complexity",
+      "missing_team_size"
+    ]
+  },
+  {
+    "id": "excel_0069",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Serverless",
+    "language": "en",
+    "fr": [
+      "System shall be able to check if user credentials are valid and display an error message if invalid.",
+      "Sensed data input to the tool shall be stored to permanent storage with a precision of three significant figures.",
+      "Users shall be able to participate in discussion forums within the system.",
+      "The database will be updated periodically and the API will be unavailable during the update.",
+      "Any disputes cases closed for over 6 months must be purged from the online disputes database."
+    ],
+    "nfr": [
+      "User shall have confidence in the system's performance as it supports multiple users simultaneously.",
+      "System shall perform well under expected load conditions.",
+      "Event-driven processing triggered by webhooks, file uploads, or scheduled jobs.",
+      "Zero server management required with automatic cloud elasticity."
+    ],
+    "recommended_architecture": "Serverless",
+    "scores": {
+      "Monolithique": {
+        "cout": 3,
+        "performance": 4,
+        "scalabilite": 3,
+        "securite": 3,
+        "maintenabilite": 4,
+        "complexite_developpement": 3,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 4,
+        "scalabilite": 4,
+        "securite": 4,
+        "maintenabilite": 5,
+        "complexite_developpement": 2,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 5,
+        "performance": 3,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 5,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "auth",
+      "notifications",
+      "media_storage",
+      "async_queue"
+    ],
+    "risks": [
+      "low_budget",
+      "cold_start_risk"
+    ]
+  },
+  {
+    "id": "excel_0267",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Serverless",
+    "language": "en",
+    "fr": [
+      "Curators shall perform author and item authority control.",
+      "The system shall allow users to act on behalf of another user.",
+      "The system shall allow site administrators to set listing fees for \"Other\" courses/events."
+    ],
+    "nfr": [
+      "The product shall be able to handle 10,000 concurrent users within 2 years of the initial launch.",
+      "System shall be able to provide compatibility with Windows XP, Windows 7, or above operating systems.",
+      "System shall offer quick calling features with minimal response time.",
+      "Event-driven processing triggered by webhooks, file uploads, or scheduled jobs.",
+      "Minimal idle cost while tolerating occasional cold-start latency."
+    ],
+    "recommended_architecture": "Serverless",
+    "scores": {
+      "Monolithique": {
+        "cout": 3,
+        "performance": 4,
+        "scalabilite": 2,
+        "securite": 4,
+        "maintenabilite": 5,
+        "complexite_developpement": 4,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 5,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 1,
+        "disponibilite": 4
+      },
+      "Serverless": {
+        "cout": 4,
+        "performance": 3,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 5,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "auth",
+      "catalog_search",
+      "realtime_events",
+      "admin_panel"
+    ],
+    "risks": [
+      "low_budget",
+      "cold_start_risk",
+      "missing_budget"
+    ]
+  },
+  {
+    "id": "synth_0186",
+    "source_type": "synthetic_augmented",
+    "domain": "Synth_Serverless_en",
+    "language": "en",
+    "fr": [
+      "The system shall trigger event-driven workflows upon incoming messages.",
+      "Users can upload, store, and preview PDF documents and media files.",
+      "The system shall manage shopping carts, checkout workflows, and invoices."
+    ],
+    "nfr": [
+      "Event-driven processing triggered by webhooks, file uploads, or scheduled jobs.",
+      "Minimal idle cost while tolerating occasional cold-start latency.",
+      "Bursty, intermittent traffic with automatic scale-to-zero and pay-per-use pricing.",
+      "Zero server management required with automatic cloud elasticity.",
+      "All sensitive data and passwords must be encrypted using TLS and strong hashing."
+    ],
+    "recommended_architecture": "Serverless",
+    "scores": {
+      "Monolithique": {
+        "cout": 2,
+        "performance": 3,
+        "scalabilite": 2,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 4,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 4,
+        "scalabilite": 5,
+        "securite": 5,
+        "maintenabilite": 4,
+        "complexite_developpement": 2,
+        "disponibilite": 4
+      },
+      "Serverless": {
+        "cout": 5,
+        "performance": 3,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 5,
+        "complexite_developpement": 4,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "orders_transactions",
+      "realtime_events",
+      "media_storage",
+      "api_gateway",
+      "async_queue",
+      "audit_security"
+    ],
+    "risks": [
+      "strict_security",
+      "low_budget",
+      "cold_start_risk",
+      "missing_budget"
+    ]
+  },
+  {
+    "id": "excel_0244",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Monolithique",
+    "language": "en",
+    "fr": [
+      "The system shall allow users to collaborate on creating and editing Data Packages.",
+      "The system shall integrate with inventory to check stock availability and prevent overselling.",
+      "The system shall return a user-friendly message like Sorry, I didn't understand that when it encounters an error parsing the input."
+    ],
+    "nfr": [
+      "System shall not store any cookies containing the user's password or confidential information on the customer's computer.",
+      "The system shall encrypt messages but cannot guarantee confidentiality due to potential decryption by unauthorized parties.",
+      "Response time under 500ms without distributed network overhead.",
+      "Small development team (2-4 developers) with tight budget and fast MVP delivery."
+    ],
+    "recommended_architecture": "Monolithique",
+    "scores": {
+      "Monolithique": {
+        "cout": 5,
+        "performance": 4,
+        "scalabilite": 3,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 4,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 4,
+        "scalabilite": 5,
+        "securite": 2,
+        "maintenabilite": 3,
+        "complexite_developpement": 2,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 4,
+        "performance": 4,
+        "scalabilite": 4,
+        "securite": 4,
+        "maintenabilite": 2,
+        "complexite_developpement": 4,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "auth",
+      "notifications",
+      "realtime_events",
+      "cache_redis",
+      "audit_security"
+    ],
+    "risks": [
+      "strict_security",
+      "low_budget",
+      "rapid_mvp"
+    ]
+  },
+  {
+    "id": "excel_0187",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Monolithique",
+    "language": "en",
+    "fr": [
+      "System shall be able to show the location of a selected employee's office on the map view.",
+      "User shall connect the device to a network to use the application.",
+      "HPIMS shall allow users to update any patient information as necessary.",
+      "User shall be able to retrieve their password by email if they forget it."
+    ],
+    "nfr": [
+      "System shall support a maximum of 1000 terminals simultaneously.",
+      "The application shall be available to all users without any charges.",
+      "Moderate load up to 300 concurrent users with simple single-server deployment.",
+      "The application must maintain strong transactional consistency and low operational complexity."
+    ],
+    "recommended_architecture": "Monolithique",
+    "scores": {
+      "Monolithique": {
+        "cout": 5,
+        "performance": 4,
+        "scalabilite": 3,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 5,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 4,
+        "scalabilite": 5,
+        "securite": 3,
+        "maintenabilite": 2,
+        "complexite_developpement": 2,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 4,
+        "performance": 3,
+        "scalabilite": 4,
+        "securite": 3,
+        "maintenabilite": 3,
+        "complexite_developpement": 2,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "auth",
+      "notifications",
+      "cache_redis"
+    ],
+    "risks": [
+      "low_budget",
+      "rapid_mvp"
+    ]
+  },
+  {
+    "id": "excel_0131",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Microservices",
+    "language": "en",
+    "fr": [
+      "Customers shall be able to search for new products in the database by entering item names, and upon successful search, view detailed product information.",
+      "User shall be able to view archival descriptions in their repository.",
+      "The system shall allow site members to create profiles.",
+      "The system shall allow users to analyze responses through charts and graphs."
+    ],
+    "nfr": [
+      "User shall not have their passwords stored in cookies.",
+      "User shall be able to rely on the system's redundancy measures, ensuring the reliability of data storage and minimizing the risk of data loss.",
+      "User shall be able to deploy the system within 1 minute upon USB connection.",
+      "Multiple independent teams need autonomous deployments and fault isolation per domain.",
+      "The platform must support 10,000+ concurrent users with 99.99% high availability."
+    ],
+    "recommended_architecture": "Microservices",
+    "scores": {
+      "Monolithique": {
+        "cout": 4,
+        "performance": 2,
+        "scalabilite": 2,
+        "securite": 2,
+        "maintenabilite": 3,
+        "complexite_developpement": 5,
+        "disponibilite": 1
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 3,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 5,
+        "complexite_developpement": 2,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 2,
+        "performance": 4,
+        "scalabilite": 4,
+        "securite": 3,
+        "maintenabilite": 3,
+        "complexite_developpement": 3,
+        "disponibilite": 3
+      }
+    },
+    "components": [
+      "auth",
+      "catalog_search",
+      "media_storage",
+      "api_gateway",
+      "cache_redis",
+      "async_queue",
+      "audit_security"
+    ],
+    "risks": [
+      "high_concurrency",
+      "strict_security",
+      "distributed_complexity",
+      "missing_budget"
+    ]
+  },
+  {
+    "id": "excel_0299",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Microservices",
+    "language": "en",
+    "fr": [
+      "A customer shall be able to create an empty pending order through their  engaged menu.",
+      "User shall check feedbacks.",
+      "The system shall maintain a history of course bookings.",
+      "The MultiMahjongClient must only allow players to make moves according to the Chinese rules of Mahjong as described in the rulebook, How to Play Mah Jong."
+    ],
+    "nfr": [
+      "The system shall achieve 99% availability during the first six months of operation, excluding non-business hours.",
+      "The product shall achieve a 98% uptime. The product shall not fail more than 2% of the available online time.",
+      "Fine-grained horizontal scaling for high-load search and payment modules.",
+      "Strict security isolation, encryption, and resilient distributed failover are mandatory."
+    ],
+    "recommended_architecture": "Microservices",
+    "scores": {
+      "Monolithique": {
+        "cout": 4,
+        "performance": 3,
+        "scalabilite": 3,
+        "securite": 3,
+        "maintenabilite": 2,
+        "complexite_developpement": 5,
+        "disponibilite": 2
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 3,
+        "scalabilite": 4,
+        "securite": 3,
+        "maintenabilite": 4,
+        "complexite_developpement": 3,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 4,
+        "performance": 3,
+        "scalabilite": 4,
+        "securite": 3,
+        "maintenabilite": 4,
+        "complexite_developpement": 2,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "auth",
+      "orders_transactions",
+      "api_gateway",
+      "audit_security"
+    ],
+    "risks": [
+      "high_concurrency",
+      "strict_security",
+      "distributed_complexity",
+      "missing_budget"
+    ]
+  },
+  {
+    "id": "excel_0200",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Microservices",
+    "language": "en",
+    "fr": [
+      "The system shall allow users to rename scores they own.",
+      "System shall allow users to search for blogs based on a query string, displaying matching results.",
+      "System shall send OTP to the user's mobile and email."
+    ],
+    "nfr": [
+      "System shall provide documentation and support resources for users to effectively utilize DMP functionalities.",
+      "System shall provide a user-friendly interface for updating user profiles.",
+      "System shall facilitate bulk updates of enum values with efficient backend changes.",
+      "Strict security isolation, encryption, and resilient distributed failover are mandatory.",
+      "Multiple independent teams need autonomous deployments and fault isolation per domain."
+    ],
+    "recommended_architecture": "Microservices",
+    "scores": {
+      "Monolithique": {
+        "cout": 4,
+        "performance": 3,
+        "scalabilite": 2,
+        "securite": 3,
+        "maintenabilite": 2,
+        "complexite_developpement": 4,
+        "disponibilite": 1
+      },
+      "Microservices": {
+        "cout": 3,
+        "performance": 4,
+        "scalabilite": 4,
+        "securite": 3,
+        "maintenabilite": 5,
+        "complexite_developpement": 2,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 4,
+        "performance": 4,
+        "scalabilite": 4,
+        "securite": 4,
+        "maintenabilite": 2,
+        "complexite_developpement": 2,
+        "disponibilite": 4
+      }
+    },
+    "components": [
+      "auth",
+      "catalog_search",
+      "notifications",
+      "audit_security"
+    ],
+    "risks": [
+      "high_concurrency",
+      "strict_security",
+      "distributed_complexity"
+    ]
+  },
+  {
+    "id": "excel_0173",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Microservices",
+    "language": "en",
+    "fr": [
+      "The TCS shall have the functionality to receive and process UAV mission plans from service specific mission planning systems.",
+      "The BE shall combine the finished spectra with meta and auxiliary data to form suitably formatted output data sets.",
+      "The system shall be able to generate asset reports based on location.",
+      "System shall send an email to the registered email-id for password reset upon request.",
+      "System shall allow users to link Instances with Containers."
+    ],
+    "nfr": [
+      "System shall support emerging needs based on data analysis.",
+      "System shall be able to ensure a large number of concurrent users and transactions during peak times.",
+      "Strict security isolation, encryption, and resilient distributed failover are mandatory.",
+      "Fine-grained horizontal scaling for high-load search and payment modules."
+    ],
+    "recommended_architecture": "Microservices",
+    "scores": {
+      "Monolithique": {
+        "cout": 4,
+        "performance": 2,
+        "scalabilite": 2,
+        "securite": 3,
+        "maintenabilite": 2,
+        "complexite_developpement": 5,
+        "disponibilite": 2
+      },
+      "Microservices": {
+        "cout": 3,
+        "performance": 3,
+        "scalabilite": 5,
+        "securite": 5,
+        "maintenabilite": 5,
+        "complexite_developpement": 1,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 3,
+        "performance": 4,
+        "scalabilite": 4,
+        "securite": 3,
+        "maintenabilite": 2,
+        "complexite_developpement": 4,
+        "disponibilite": 3
+      }
+    },
+    "components": [
+      "auth",
+      "analytics_reporting",
+      "notifications",
+      "api_gateway",
+      "cache_redis",
+      "async_queue",
+      "audit_security"
+    ],
+    "risks": [
+      "high_concurrency",
+      "strict_security",
+      "distributed_complexity",
+      "missing_budget"
+    ]
+  },
+  {
+    "id": "synth_0048",
+    "source_type": "synthetic_augmented",
+    "domain": "Synth_Serverless_en",
+    "language": "en",
+    "fr": [
+      "Users receive real-time alerts when important status changes occur.",
+      "The application shall generate usage metrics and KPI summaries.",
+      "Users can pay invoices securely via integrated payment gateways.",
+      "Users can search and filter catalog items by category and keywords."
+    ],
+    "nfr": [
+      "Bursty, intermittent traffic with automatic scale-to-zero and pay-per-use pricing.",
+      "Minimal idle cost while tolerating occasional cold-start latency.",
+      "Event-driven processing triggered by webhooks, file uploads, or scheduled jobs.",
+      "Zero server management required with automatic cloud elasticity.",
+      "All sensitive data and passwords must be encrypted using TLS and strong hashing."
+    ],
+    "recommended_architecture": "Serverless",
+    "scores": {
+      "Monolithique": {
+        "cout": 3,
+        "performance": 3,
+        "scalabilite": 2,
+        "securite": 4,
+        "maintenabilite": 5,
+        "complexite_developpement": 5,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 2,
+        "performance": 4,
+        "scalabilite": 4,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 1,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 5,
+        "performance": 3,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 3,
+        "complexite_developpement": 5,
+        "disponibilite": 3
+      }
+    },
+    "components": [
+      "catalog_search",
+      "payments",
+      "analytics_reporting",
+      "notifications",
+      "api_gateway",
+      "async_queue",
+      "audit_security"
+    ],
+    "risks": [
+      "strict_security",
+      "low_budget",
+      "cold_start_risk",
+      "missing_budget"
+    ]
+  },
+  {
+    "id": "synth_0037",
+    "source_type": "synthetic_augmented",
+    "domain": "Synth_Monolithique_en",
+    "language": "en",
+    "fr": [
+      "A back-office interface allows staff to configure business rules.",
+      "Users must be able to reset their password and manage their profile."
+    ],
+    "nfr": [
+      "The application must maintain strong transactional consistency and low operational complexity.",
+      "Moderate load up to 300 concurrent users with simple single-server deployment.",
+      "Small development team (2-4 developers) with tight budget and fast MVP delivery.",
+      "Response time under 500ms without distributed network overhead.",
+      "All sensitive data and passwords must be encrypted using TLS and strong hashing."
+    ],
+    "recommended_architecture": "Monolithique",
+    "scores": {
+      "Monolithique": {
+        "cout": 5,
+        "performance": 4,
+        "scalabilite": 2,
+        "securite": 5,
+        "maintenabilite": 5,
+        "complexite_developpement": 5,
+        "disponibilite": 2
+      },
+      "Microservices": {
+        "cout": 1,
+        "performance": 4,
+        "scalabilite": 5,
+        "securite": 3,
+        "maintenabilite": 2,
+        "complexite_developpement": 3,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 4,
+        "performance": 4,
+        "scalabilite": 3,
+        "securite": 4,
+        "maintenabilite": 3,
+        "complexite_developpement": 3,
+        "disponibilite": 3
+      }
+    },
+    "components": [
+      "auth",
+      "admin_panel",
+      "cache_redis",
+      "audit_security"
+    ],
+    "risks": [
+      "strict_security",
+      "low_budget",
+      "rapid_mvp",
+      "missing_team_size"
+    ]
+  },
+  {
+    "id": "excel_0279",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Serverless",
+    "language": "en",
+    "fr": [
+      "User shall be able to view video details such as video length and size by entering the video name.",
+      "User shall be able to post queries, sell, or advertise products by entering personal information such as first name, last name, address, phone number, email, and password, and upon successful submission, receive replies and facilitate sales.",
+      "The supermarket staff shall add new items to the inventory.",
+      "The MultiMahjongClient will keep the user's tiles in order."
+    ],
+    "nfr": [
+      "Developer shall prevent duplicate transactions from being published and manage the time gap between validation and publishing decision for data integrity.",
+      "The system shall be able to function in extreme temperatures to ensure reliability in adverse environmental conditions.",
+      "User shall receive a message when network coverage is low.",
+      "Bursty, intermittent traffic with automatic scale-to-zero and pay-per-use pricing.",
+      "Minimal idle cost while tolerating occasional cold-start latency."
+    ],
+    "recommended_architecture": "Serverless",
+    "scores": {
+      "Monolithique": {
+        "cout": 2,
+        "performance": 4,
+        "scalabilite": 2,
+        "securite": 4,
+        "maintenabilite": 3,
+        "complexite_developpement": 4,
+        "disponibilite": 2
+      },
+      "Microservices": {
+        "cout": 1,
+        "performance": 4,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 2,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 4,
+        "performance": 4,
+        "scalabilite": 4,
+        "securite": 3,
+        "maintenabilite": 3,
+        "complexite_developpement": 5,
+        "disponibilite": 5
+      }
+    },
+    "components": [
+      "auth",
+      "catalog_search",
+      "orders_transactions",
+      "notifications",
+      "media_storage",
+      "api_gateway",
+      "async_queue"
+    ],
+    "risks": [
+      "low_budget",
+      "cold_start_risk"
+    ]
+  },
+  {
+    "id": "excel_0147",
+    "source_type": "real_fr_nfr_dataset_grounded",
+    "domain": "FR_NFR_Excel_Serverless",
+    "language": "en",
+    "fr": [
+      "The system shall be able to generate reports.",
+      "The system shall allow staff members to review code modifications submitted by applicants and associate approved modifications with projects.",
+      "The system shall allow revealing all estimates immediately, even before everyone submits."
+    ],
+    "nfr": [
+      "System shall encrypt all sensitive information via HTTPS.",
+      "The product shall allow for intuitive searching of available conference rooms.",
+      "Minimal idle cost while tolerating occasional cold-start latency.",
+      "Event-driven processing triggered by webhooks, file uploads, or scheduled jobs."
+    ],
+    "recommended_architecture": "Serverless",
+    "scores": {
+      "Monolithique": {
+        "cout": 4,
+        "performance": 5,
+        "scalabilite": 1,
+        "securite": 3,
+        "maintenabilite": 5,
+        "complexite_developpement": 4,
+        "disponibilite": 3
+      },
+      "Microservices": {
+        "cout": 1,
+        "performance": 4,
+        "scalabilite": 5,
+        "securite": 4,
+        "maintenabilite": 5,
+        "complexite_developpement": 2,
+        "disponibilite": 5
+      },
+      "Serverless": {
+        "cout": 5,
+        "performance": 2,
+        "scalabilite": 4,
+        "securite": 4,
+        "maintenabilite": 4,
+        "complexite_developpement": 4,
+        "disponibilite": 5
+      }
+    },
+    "components": [
+      "analytics_reporting",
+      "api_gateway",
+      "async_queue",
+      "audit_security"
+    ],
+    "risks": [
+      "strict_security",
+      "low_budget",
+      "cold_start_risk"
+    ]
+  }
+]

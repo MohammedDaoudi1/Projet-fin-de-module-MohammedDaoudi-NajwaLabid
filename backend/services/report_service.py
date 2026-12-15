@@ -138,8 +138,8 @@ def generate_pdf_report(payload: dict[str, Any]) -> bytes:
     pdf.body_text(
         f"Ce rapport présente les résultats de l'analyse automatisée du cahier des charges « {filename} » "
         "réalisée à l'aide de l'Agent Architecte Logiciel. La démarche combine un modèle de Machine Learning "
-        "(TF-IDF + Régression Logistique) pour la classification des exigences (FR/NFR) et un LLM local "
-        "(Llama 3.2 via Ollama) pour l'évaluation comparative des architectures logicielles."
+        "(TF-IDF + Régression Logistique) pour la classification des exigences (FR/NFR) et notre modèle neuronal "
+        "ArchTransformerNet-v1 (PyTorch entraîné from scratch) pour l'évaluation comparative des architectures logicielles."
     )
 
     # 2. Résumé du cahier des charges

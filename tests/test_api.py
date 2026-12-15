@@ -1,10 +1,19 @@
 import io
+import os
+import sys
 from docx import Document
 from fastapi.testclient import TestClient
 from pypdf import PdfReader
 from backend.main import app
+from models.custom_ai.tokenizer import ArchitectureTokenizer
+from models.custom_ai.inference import get_architecture_engine
 
 client = TestClient(app)
+
+
+def test_no_ollama_dependency():
+    assert "ollama" not in sys.modules
+    assert not os.path.exists("backend/services/ollama_service.py")
 
 
 def test_health_and_home():
@@ -14,7 +23,23 @@ def test_health_and_home():
 
     r_health = client.get("/health")
     assert r_health.status_code == 200
-    assert r_health.json()["status"] == "healthy"
+    data = r_health.json()
+    assert data["status"] == "healthy"
+    assert data["custom_ai_model"] == "ArchTransformerNet-v1"
+    assert data["custom_ai_ready"] is True
+    assert data["total_parameters"] > 0
+
+
+def test_custom_tokenizer_and_weights():
+    engine = get_architecture_engine()
+    assert engine.is_ready
+    tok = engine.tokenizer
+    assert isinstance(tok, ArchitectureTokenizer)
+    assert tok.vocab_size > 20
+    ids, mask = tok.encode("<FR> L'utilisateur peut se connecter <NFR> Temps de réponse < 500ms")
+    assert len(ids) == tok.max_length
+    assert len(mask) == tok.max_length
+    assert sum(mask) > 2
 
 
 def test_single_requirement_analyze():
@@ -97,6 +122,45 @@ def test_upload_invalid_extension():
         files={"file": ("malware.exe", b"binary", "application/octet-stream")},
     )
     assert resp.status_code == 400
+
+
+def test_architecture_compare_and_diagrams_custom_ai():
+    payload = {
+        "fr": [
+            "L'utilisateur peut créer un compte et se connecter.",
+            "Les clients peuvent rechercher des produits et passer commande.",
+            "Le système intègre le paiement en ligne.",
+        ],
+        "nfr": [
+            "Le système doit supporter 10 000 utilisateurs simultanés avec haute disponibilité 99.99%.",
+            "Toutes les données sensibles doivent être chiffrées.",
+        ],
+    }
+    r_cmp = client.post("/architecture/compare", json=payload)
+    assert r_cmp.status_code == 200
+    analysis = r_cmp.json()["architecture_analysis"]
+    assert analysis["recommended_architecture"]["name"] in ("Monolithique", "Microservices", "Serverless")
+    assert len(analysis["architectures"]) == 3
+    assert len(analysis["predicted_components"]) >= 1
+
+    r_diag = client.post(
+        "/architecture/diagram",
+        json={"fr": payload["fr"], "nfr": payload["nfr"], "analysis": analysis},
+    )
+    assert r_diag.status_code == 200
+    diagrams = r_diag.json()["diagrams"]
+    assert "flowchart" in diagrams["global_architecture"]
+    assert "flowchart" in diagrams["component_diagram"]
+    assert "flowchart" in diagrams["deployment_diagram"]
+
+
+def test_model_info_endpoint():
+    resp = client.get("/architecture/model-info")
+    assert resp.status_code == 200
+    info = resp.json()
+    assert info["is_trained"] is True
+    assert info["dataset"]["total_samples"] == 600
+    assert info["evaluation"]["test_samples"] == 90
 
 
 def test_pdf_report_generation():

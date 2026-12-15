@@ -3,6 +3,9 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 from backend.services.llm_service import compare_architectures
 from backend.services.diagram_service import generate_diagrams
+from models.custom_ai.inference import get_architecture_engine
+from models.custom_ai.trainer import run_training
+from models.custom_ai.evaluator import evaluate_on_test
 
 router = APIRouter(
     prefix="/architecture",
@@ -62,6 +65,30 @@ def create_diagram(request: DiagramRequest):
             "status": "success",
             "analysis": analysis,
             "diagrams": diagrams,
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.get("/model-info")
+def get_model_info():
+    """Return metadata, dataset info, training curves, and test evaluation metrics."""
+    engine = get_architecture_engine()
+    return engine.get_model_info()
+
+
+@router.post("/retrain")
+def retrain_model():
+    """Retrain ArchTransformerNet from scratch, evaluate on test set, and reload weights."""
+    try:
+        train_summary = run_training()
+        eval_report = evaluate_on_test()
+        engine = get_architecture_engine()
+        engine.load()
+        return {
+            "status": "success",
+            "training": train_summary,
+            "evaluation": eval_report,
         }
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))

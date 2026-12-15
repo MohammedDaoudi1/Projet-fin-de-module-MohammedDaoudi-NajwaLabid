@@ -97,3 +97,25 @@ def generate_pdf_report(payload: dict) -> bytes:
     )
     resp.raise_for_status()
     return resp.content
+
+
+def get_model_info() -> dict:
+    """Call GET /architecture/model-info to retrieve custom AI architecture, curves and metrics."""
+    resp = requests.get(
+        f"{API_URL}/architecture/model-info",
+        headers=_headers(),
+        timeout=15,
+    )
+    resp.raise_for_status()
+    return resp.json()
+
+
+def retrain_model() -> dict:
+    """Call POST /architecture/retrain to retrain the PyTorch model from scratch."""
+    resp = requests.post(
+        f"{API_URL}/architecture/retrain",
+        headers=_headers(),
+        timeout=600,
+    )
+    resp.raise_for_status()
+    return resp.json()

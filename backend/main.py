@@ -2,6 +2,7 @@ from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from backend.config import settings
 from backend.routes import architecture, report, requirements
+from models.custom_ai.inference import get_architecture_engine
 
 
 def verify_api_key(x_api_key: str | None = Header(default=None)):
@@ -12,8 +13,8 @@ def verify_api_key(x_api_key: str | None = Header(default=None)):
 
 app = FastAPI(
     title="Agent Architecte Logiciel API",
-    description="API REST locale pour l'analyse et la conception logicielle",
-    version="2.0",
+    description="API REST locale avec modèle neuronal PyTorch entraîné from scratch",
+    version="3.0",
     dependencies=[Depends(verify_api_key)],
 )
 
@@ -39,7 +40,11 @@ def home():
 
 @app.get("/health")
 def health():
+    engine = get_architecture_engine()
+    info = engine.get_model_info()
     return {
         "status": "healthy",
-        "ollama_model": settings.OLLAMA_MODEL,
+        "custom_ai_model": info["model_name"],
+        "custom_ai_ready": info["is_trained"],
+        "total_parameters": info["total_parameters"],
     }

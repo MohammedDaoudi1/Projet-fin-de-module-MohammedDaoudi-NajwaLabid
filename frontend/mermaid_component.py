@@ -1,10 +1,11 @@
 import html
+import json
 import streamlit.components.v1 as components
 
 
-def render_mermaid(mermaid_code: str, diagram_id: str, title: str, height: int = 520) -> None:
+def render_mermaid(mermaid_code: str, diagram_id: str, title: str, height: int = 540) -> None:
     """Render a Mermaid diagram in Streamlit with client-side SVG and PNG export buttons."""
-    escaped_code = html.escape(mermaid_code)
+    code_json = json.dumps(mermaid_code)
     safe_filename = diagram_id.replace(" ", "_")
 
     html_content = f"""
@@ -54,10 +55,14 @@ def render_mermaid(mermaid_code: str, diagram_id: str, title: str, height: int =
           padding: 16px;
           overflow: auto;
           background: #ffffff;
-          min-height: 360px;
+          min-height: 380px;
           display: flex;
           justify-content: center;
           align-items: flex-start;
+        }}
+        .diagram-box svg {{
+          max-width: 100%;
+          height: auto;
         }}
         .error-box {{
           color: #b91c1c;
@@ -80,18 +85,34 @@ def render_mermaid(mermaid_code: str, diagram_id: str, title: str, height: int =
         </div>
       </div>
       <div id="container-{safe_filename}" class="diagram-box">
-        <pre class="mermaid" id="mermaid-{safe_filename}">{escaped_code}</pre>
+        <span>Chargement du diagramme...</span>
       </div>
       <script>
-        mermaid.initialize({{
-          startOnLoad: true,
-          theme: "default",
-          securityLevel: "loose",
-          flowchart: {{ useMaxWidth: true, htmlLabels: true }}
-        }});
+        const diagramCode = {code_json};
+        const container = document.getElementById("container-{safe_filename}");
+
+        async function drawDiagram() {{
+          if (typeof mermaid === "undefined") {{
+            container.innerHTML = '<div class="error-box">Impossible de charger Mermaid.js (vérifiez la connexion internet ou exportez le fichier .mmd).</div>';
+            return;
+          }}
+          try {{
+            mermaid.initialize({{
+              startOnLoad: false,
+              theme: "default",
+              securityLevel: "loose",
+              flowchart: {{ useMaxWidth: true, htmlLabels: true }}
+            }});
+            const {{ svg }} = await mermaid.render("svg-{safe_filename}-" + Date.now(), diagramCode);
+            container.innerHTML = svg;
+          }} catch (err) {{
+            container.innerHTML = '<div class="error-box">Erreur de rendu Mermaid : ' + err.message + '</div>';
+          }}
+        }}
+
+        window.addEventListener("DOMContentLoaded", drawDiagram);
 
         function getSvgElement() {{
-          const container = document.getElementById("container-{safe_filename}");
           return container ? container.querySelector("svg") : null;
         }}
 

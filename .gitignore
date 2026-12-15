@@ -1,21 +1,29 @@
 # Environnements virtuels
 venv/
 .venv/
+env/
 
 # Variables d'environnement et secrets
 .env
+.env.*
 **/.env
 
 # Python
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
 
-# IDE
+# IDE et OS
 .vscode/
+.idea/
+.DS_Store
+Thumbs.db
 
-# Fichiers temporaires
-*.log.env
-**/.env
-venv/
-__pycache__/
-*.pyc
+# Journaux et fichiers temporaires
+*.log
+*.tmp
+*.bak

@@ -1,7 +1,7 @@
 import joblib
 from backend.config import settings
 
-model = joblib.load(settings.MODEL_PATH)
+model = joblib.load(settings.ML_MODEL_PATH)
 
 
 def classify_requirement(text: str) -> dict:
