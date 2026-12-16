@@ -42,12 +42,14 @@ class ArchitectureTokenizer:
 
     @staticmethod
     def format_requirements_input(fr: list[str], nfr: list[str]) -> str:
-        """Format FR and NFR lists into a single structured sequence with section markers."""
+        """Format NFR and FR lists interleaved (NFR prioritized so architectural cues are never truncated)."""
         parts = []
-        for item in fr:
-            parts.append(f"<FR> {item}")
-        for item in nfr:
-            parts.append(f"<NFR> {item}")
+        max_len = max(len(fr), len(nfr))
+        for i in range(max_len):
+            if i < len(nfr):
+                parts.append(f"<NFR> {nfr[i]}")
+            if i < len(fr):
+                parts.append(f"<FR> {fr[i]}")
         return " ".join(parts)
 
     def fit(self, texts: list[str]) -> "ArchitectureTokenizer":
