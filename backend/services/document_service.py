@@ -1,168 +1,96 @@
-
-from pathlib import Path
+import io
 import re
-from typing import Any
-
 from pypdf import PdfReader
 from docx import Document
-from io import BytesIO
 
 
-class DocumentService:
-    """Extraction de texte et identification des exigences."""
+SUPPORTED_EXTENSIONS = {".pdf", ".docx", ".txt"}
 
-    SUPPORTED_EXTENSIONS = {".pdf", ".docx"}
 
-    REQUIREMENT_PATTERNS = [
-        r"\bshall\b",
-        r"\bmust\b",
-        r"\bshould\b",
-        r"\bwill\b",
-        r"\bhas to\b",
-        r"\bneeds to\b",
-        r"\brequires?\b",
-        r"\bthe system\b",
-        r"\bthe application\b",
-        r"\bthe user shall\b",
-        r"\bdoit\b",
-        r"\bdoivent\b",
-        r"\bdevra\b",
-        r"\bdevront\b",
-        r"\bpermet(?:tre)?\b",
-        r"\bl'application\b",
-        r"\ble système\b",
-        r"\bl'utilisateur\b"
-    ]
+def extract_text_from_file(file_bytes: bytes, filename: str) -> str:
+    """Extract plain text from PDF, DOCX, or TXT file bytes."""
+    lower_name = filename.lower()
 
-    def extract_text(
-        self,
-        filename: str,
-        file_content: bytes
-    ) -> dict[str, Any]:
-        """Extrait le texte d'un PDF ou d'un DOCX."""
-
-        extension = Path(filename).suffix.lower()
-
-        if extension not in self.SUPPORTED_EXTENSIONS:
-            raise ValueError(
-                "Format non supporté. Utilisez un fichier PDF ou DOCX."
-            )
-
-        if not file_content:
-            raise ValueError("Le fichier est vide.")
-
-        if extension == ".pdf":
-            text = self._extract_pdf(file_content)
-
-        else:
-            text = self._extract_docx(file_content)
-
-        text = self._clean_text(text)
-
-        if not text:
-            raise ValueError(
-                "Aucun texte n'a été extrait du document. "
-                "Le PDF est peut-être scanné ou le document est vide."
-            )
-
-        requirements = self.extract_requirements(text)
-
-        return {
-            "filename": filename,
-            "extension": extension,
-            "text_length": len(text),
-            "word_count": len(text.split()),
-            "requirements_count": len(requirements),
-            "extracted_text": text,
-            "requirements": requirements
-        }
-
-    def _extract_pdf(self, content: bytes) -> str:
-        """Extraction du texte d'un fichier PDF."""
-
-        reader = PdfReader(BytesIO(content))
-
+    if lower_name.endswith(".pdf"):
+        reader = PdfReader(io.BytesIO(file_bytes))
         pages_text = []
-
-        for page_number, page in enumerate(reader.pages, start=1):
-            page_text = page.extract_text() or ""
-
-            if page_text.strip():
-                pages_text.append(page_text)
-
+        for page in reader.pages:
+            content = page.extract_text()
+            if content and content.strip():
+                pages_text.append(content.strip())
         return "\n".join(pages_text)
 
-    def _extract_docx(self, content: bytes) -> str:
-        """Extraction du texte d'un fichier Word."""
-
-        document = Document(BytesIO(content))
-
-        paragraphs = [
-            paragraph.text
-            for paragraph in document.paragraphs
-            if paragraph.text.strip()
-        ]
-
-        # Extraction complémentaire des tableaux Word
-        for table in document.tables:
+    if lower_name.endswith(".docx"):
+        doc = Document(io.BytesIO(file_bytes))
+        paragraphs = [p.text.strip() for p in doc.paragraphs if p.text and p.text.strip()]
+        for table in doc.tables:
             for row in table.rows:
-                cells = [
-                    cell.text.strip()
-                    for cell in row.cells
-                    if cell.text.strip()
-                ]
-
-                if cells:
-                    paragraphs.append(" | ".join(cells))
-
+                row_text = " | ".join(cell.text.strip() for cell in row.cells if cell.text.strip())
+                if row_text:
+                    paragraphs.append(row_text)
         return "\n".join(paragraphs)
 
-    def _clean_text(self, text: str) -> str:
-        """Nettoyage du texte extrait."""
-
-        text = text.replace("\x00", " ")
-        text = re.sub(r"[ \t]+", " ", text)
-        text = re.sub(r"\n{3,}", "\n\n", text)
-
-        return text.strip()
-
-    def extract_requirements(self, text: str) -> list[str]:
-        """Identifie les phrases susceptibles d'être des exigences."""
-
-        # Découpage par lignes puis par ponctuation de fin de phrase.
-        fragments = re.split(
-            r"(?<=[.!?])\s+|\n+",
-            text
-        )
-
-        requirements = []
-        seen = set()
-
-        for fragment in fragments:
-            candidate = fragment.strip()
-
-            if len(candidate.split()) < 4:
+    if lower_name.endswith(".txt"):
+        for encoding in ("utf-8", "utf-8-sig", "latin-1", "cp1252"):
+            try:
+                return file_bytes.decode(encoding)
+            except UnicodeDecodeError:
                 continue
+        return file_bytes.decode("utf-8", errors="replace")
 
-            normalized = candidate.lower()
+    raise ValueError(f"Format de fichier non supporté : {filename}. Formats acceptés : PDF, DOCX, TXT.")
 
-            is_requirement = any(
-                re.search(pattern, normalized)
-                for pattern in self.REQUIREMENT_PATTERNS
-            )
 
-            if is_requirement and normalized not in seen:
+def _clean_requirement_line(line: str) -> str:
+    """Remove leading bullet points, numbering, or requirement IDs while keeping meaningful text."""
+    cleaned = line.strip()
+    cleaned = re.sub(r"^(?:[-*•▪◦]+|\d+[.)]\s*|[A-Za-z]{1,5}[-_]\d+\s*[:\-–]\s*)", "", cleaned)
+    cleaned = re.sub(r"\s+", " ", cleaned).strip()
+    return cleaned
+
+
+def _is_noise_line(line: str) -> bool:
+    """Filter out headings, page numbers, and non-requirement lines."""
+    if len(line) < 15:
+        return True
+    lower = line.lower()
+    if re.match(r"^page\s+\d+(\s*/\s*\d+)?$", lower):
+        return True
+    if re.match(r"^\d+(\.\d+)*\s*$", line):
+        return True
+    # Short all-caps headers without punctuation
+    if line.isupper() and len(line.split()) <= 6:
+        return True
+    return False
+
+
+def split_requirements(text: str) -> list[str]:
+    """Split extracted specification text into a clean list of candidate requirements."""
+    if not text or not text.strip():
+        return []
+
+    raw_lines = text.splitlines()
+    requirements: list[str] = []
+    seen: set[str] = set()
+
+    for raw_line in raw_lines:
+        cleaned = _clean_requirement_line(raw_line)
+        if not cleaned or _is_noise_line(cleaned):
+            continue
+
+        # If a single line contains multiple sentences, split only when very long (>240 chars)
+        if len(cleaned) > 240:
+            sentences = re.split(r"(?<=[.!?])\s+(?=[A-ZÀÂÉÈÊËÎÏÔÙÛÜÇ])", cleaned)
+        else:
+            sentences = [cleaned]
+
+        for sentence in sentences:
+            candidate = sentence.strip()
+            if _is_noise_line(candidate):
+                continue
+            key = candidate.lower()
+            if key not in seen:
+                seen.add(key)
                 requirements.append(candidate)
-                seen.add(normalized)
 
-        return requirements
-
-
-document_service = DocumentService()
-
-
-def extract_document(
-    filename: str,
-    file_content: bytes
-) -> dict[str, Any]:
-    return document_service.extract_text(filename, file_content)
+    return requirements

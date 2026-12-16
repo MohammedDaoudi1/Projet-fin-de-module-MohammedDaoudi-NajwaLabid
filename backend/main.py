@@ -1,36 +1,50 @@
+from fastapi import Depends, FastAPI, Header, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from backend.config import settings
+from backend.routes import architecture, report, requirements
+from models.custom_ai.inference import get_architecture_engine
 
-from fastapi import FastAPI
 
-from backend.api.requirements import router as requirements_router
-from backend.api.architecture import router as architecture_router
-from backend.api.documents import router as documents_router
-from backend.api.reports import router as reports_router
+def verify_api_key(x_api_key: str | None = Header(default=None)):
+    """Optional API key guard active only when APP_API_KEY is configured in .env."""
+    if settings.APP_API_KEY and x_api_key != settings.APP_API_KEY:
+        raise HTTPException(status_code=401, detail="Invalid or missing API key")
+
 
 app = FastAPI(
-    title="Intelligent Software Architect Agent",
-    description=(
-        "Agent intelligent pour l'analyse des exigences, "
-        "la recommandation architecturale et la génération de rapports."
-    ),
-    version="1.0.0"
+    title="Agent Architecte Logiciel API",
+    description="API REST locale avec modèle neuronal PyTorch entraîné from scratch",
+    version="3.0",
+    dependencies=[Depends(verify_api_key)],
+)
+
+app.include_router(requirements.router)
+app.include_router(architecture.router)
+app.include_router(report.router)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 
-@app.get("/", tags=["General"])
-def root():
+@app.get("/")
+def home():
     return {
-        "message": "Intelligent Software Architect Agent API",
-        "status": "running",
-        "version": "1.0.0"
+        "message": "Agent Architecte API fonctionne !",
+        "status": "online",
     }
 
 
-@app.get("/health", tags=["Health"])
+@app.get("/health")
 def health():
-    return {"status": "healthy"}
-
-
-app.include_router(requirements_router)
-app.include_router(architecture_router)
-app.include_router(documents_router)
-app.include_router(reports_router)
+    engine = get_architecture_engine()
+    info = engine.get_model_info()
+    return {
+        "status": "healthy",
+        "custom_ai_model": info["model_name"],
+        "custom_ai_ready": info["is_trained"],
+        "total_parameters": info["total_parameters"],
+    }
