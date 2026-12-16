@@ -1,0 +1,50 @@
+{
+    "dataset": "FR_NFR_Dataset.xlsx",
+    "total_samples": 6086,
+    "training_samples": 4868,
+    "testing_samples": 1218,
+    "accuracy": 0.8472906403940886,
+    "classification_report": {
+        "FR": {
+            "precision": 0.8886043533930857,
+            "recall": 0.8751576292559899,
+            "f1-score": 0.8818297331639136,
+            "support": 793.0
+        },
+        "NFR": {
+            "precision": 0.7734553775743707,
+            "recall": 0.7952941176470588,
+            "f1-score": 0.7842227378190255,
+            "support": 425.0
+        },
+        "accuracy": 0.8472906403940886,
+        "macro avg": {
+            "precision": 0.8310298654837283,
+            "recall": 0.8352258734515243,
+            "f1-score": 0.8330262354914695,
+            "support": 1218.0
+        },
+        "weighted avg": {
+            "precision": 0.8484251130622533,
+            "recall": 0.8472906403940886,
+            "f1-score": 0.8477714630312557,
+            "support": 1218.0
+        }
+    },
+    "confusion_matrix": [
+        [
+            694,
+            99
+        ],
+        [
+            87,
+            338
+        ]
+    ],
+    "classes": [
+        "FR",
+        "NFR"
+    ],
+    "random_state": 42,
+    "test_size": 0.2
+}
