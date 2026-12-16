@@ -1,29 +1,37 @@
-# Environnements virtuels
-venv/
+﻿# Environnements Python
 .venv/
+venv/
 env/
 
-# Variables d'environnement et secrets
+# Fichiers de configuration sensibles
 .env
 .env.*
-**/.env
+!.env.example
 
-# Python
+# Cache Python
 __pycache__/
 *.py[cod]
-*$py.class
-*.egg-info/
+*.pyo
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Tests et couverture
 .pytest_cache/
 .coverage
 htmlcov/
 
-# IDE et OS
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db
-
-# Journaux et fichiers temporaires
-*.log
-*.tmp
-*.bak
+# Fichiers temporaires
+temp/
+tmp/

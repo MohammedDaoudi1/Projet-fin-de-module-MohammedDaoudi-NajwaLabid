@@ -1,0 +1,58 @@
+warning: in the working copy of 'C:\Users\lenovo\Agent-Architecte-Logiciel\.gitignore', LF will be replaced by CRLF the next time Git touches it
+[1mdiff --git "a/C:\\Users\\lenovo\\ISA-Agent-Integration\\.gitignore" "b/C:\\Users\\lenovo\\Agent-Architecte-Logiciel\\.gitignore"[m
+[1mindex 63e5430..2a6d46b 100644[m
+[1m--- "a/C:\\Users\\lenovo\\ISA-Agent-Integration\\.gitignore"[m
+[1m+++ "b/C:\\Users\\lenovo\\Agent-Architecte-Logiciel\\.gitignore"[m
+[36m@@ -1,29 +1,37 @@[m
+[31m-# Environnements virtuels[m
+[31m-venv/[m
+[32m+[m[32m﻿# Environnements Python[m
+ .venv/[m
+[32m+[m[32mvenv/[m
+ env/[m
+ [m
+[31m-# Variables d'environnement et secrets[m
+[32m+[m[32m# Fichiers de configuration sensibles[m
+ .env[m
+ .env.*[m
+[31m-**/.env[m
+[32m+[m[32m!.env.example[m
+ [m
+[31m-# Python[m
+[32m+[m[32m# Cache Python[m
+ __pycache__/[m
+ *.py[cod][m
+[31m-*$py.class[m
+[31m-*.egg-info/[m
+[31m-.pytest_cache/[m
+[31m-.coverage[m
+[31m-htmlcov/[m
+[32m+[m[32m*.pyo[m
+ [m
+[31m-# IDE et OS[m
+[32m+[m[32m# IDE[m
+ .vscode/[m
+ .idea/[m
+[32m+[m
+[32m+[m[32m# Logs[m
+[32m+[m[32m*.log[m
+[32m+[m
+[32m+[m[32m# Fichiers système[m
+ .DS_Store[m
+ Thumbs.db[m
+ [m
+[31m-# Journaux et fichiers temporaires[m
+[31m-*.log[m
+[31m-*.tmp[m
+[31m-*.bak[m
+[32m+[m[32m# Jupyter[m
+[32m+[m[32m.ipynb_checkpoints/[m
+[32m+[m
+[32m+[m[32m# Tests et couverture[m
+[32m+[m[32m.pytest_cache/[m
+[32m+[m[32m.coverage[m
+[32m+[m[32mhtmlcov/[m
+[32m+[m
+[32m+[m[32m# Fichiers temporaires[m
+[32m+[m[32mtemp/[m
+[32m+[m[32mtmp/[m
